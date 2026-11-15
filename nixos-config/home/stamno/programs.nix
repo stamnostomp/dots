@@ -144,7 +144,9 @@
     #
     # openscad disabled for same reason: heavy CAD stack, re-enable after base system builds
     openscad
+    blender
     opencode
+    gimp
     # 3D printing - using standard orca-slicer from nixpkgs
     orca-slicer
     prusa-slicer

@@ -413,10 +413,11 @@ in
   '';
 
   # Generate wallpaper with the Everblush colors - FIXED version without text annotation
+  # ${pkgs.imagemagick}/bin/magick -size 1920x1080 gradient:${theme.colors.background}-${theme.colors.black} ~/.config/hypr/wallpaper.png
   home.activation.generateWallpaper = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.config/hypr
     # Create a simple gradient wallpaper without text annotation
-    ${pkgs.imagemagick}/bin/magick -size 1920x1080 gradient:${theme.colors.background}-${theme.colors.black} ~/.config/hypr/wallpaper.png
+    cp theme/wallpaper.png ~/.config/hypr/wallpaper.png
   '';
 
   # Add scripts and packages
