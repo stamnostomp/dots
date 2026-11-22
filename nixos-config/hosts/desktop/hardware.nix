@@ -15,6 +15,7 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
   services.xserver.videoDrivers = [ "amdgpu" ];
+  hardware.amdgpu.overdrive.enable = true;
   boot.initrd.availableKernelModules = [
     "nvme"
     "xhci_pci"

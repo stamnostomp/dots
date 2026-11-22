@@ -13,5 +13,6 @@
     ./trezor.nix
     ./printing.nix
     ./pulsar-mouse.nix
+    ./corectrl.nix
   ];
 }
