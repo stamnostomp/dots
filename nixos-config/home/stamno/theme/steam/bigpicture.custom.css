@@ -1,0 +1,22 @@
+/* Everblush — Big Picture mode (Millennium) */
+
+:root {
+  color-scheme: dark;
+
+  --eb-bg: @background@;
+  --eb-panel: @black@;
+  --eb-fg: @foreground@;
+  --eb-accent: @cyan@;
+}
+
+html,
+body {
+  background: var(--eb-bg) !important;
+  color: var(--eb-fg) !important;
+  font-family: @font@;
+}
+
+::selection {
+  background: var(--eb-accent) !important;
+  color: var(--eb-bg) !important;
+}

@@ -1,0 +1,32 @@
+/* Everblush — store / community / web views (Steam-WebKit target) */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: @background@ !important;
+  color: @foreground@ !important;
+  font-family: @font@;
+}
+
+a {
+  color: @blue@ !important;
+}
+
+::selection {
+  background: @cyan@ !important;
+  color: @background@ !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: @background@;
+}
+::-webkit-scrollbar-thumb {
+  background: @brightBlack@;
+  border-radius: 5px;
+}

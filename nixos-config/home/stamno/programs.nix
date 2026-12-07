@@ -41,6 +41,8 @@
     nautilus
     nemo
     file-roller
+    ncdu
+    peazip
 
     # Media
     mpv
@@ -59,6 +61,8 @@
     vesktop
     #discord (use vesktop instead)
     element-desktop
+    signal-desktop
+    fractal
 
     # Development
     neovide
@@ -76,6 +80,7 @@
     just
     direnv
     nix-direnv
+    inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # System monitoring/tools
     mission-center
@@ -128,7 +133,9 @@
     mpv
 
     # Games
-    steam
+    # millennium-steam = Steam wrapped with the Millennium mod loader
+    # (same package as programs.steam.package in modules/system/desktop.nix)
+    millennium-steam
     protonup-ng
     lutris
     inputs.deadlock-mod-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -146,6 +153,10 @@
     openscad
     blender
     opencode
+    # pi coding agent (provides the `pi` binary), from nixpkgs
+    pi-coding-agent
+    # Hermes Agent, from its upstream flake (see flake.nix inputs)
+    inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default
     gimp
     # 3D printing - using standard orca-slicer from nixpkgs
     orca-slicer

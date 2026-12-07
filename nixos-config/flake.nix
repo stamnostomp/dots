@@ -68,6 +68,26 @@
       url = "github:TheWolfStreet/hyprland-remote-portal";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Mistral Vibe (CLI coding agent) — our fork (features ported from
+    # opencode/pi/hermes). Packaged with uv2nix; we do NOT make its nixpkgs
+    # follow ours, so it builds against the nixpkgs rev its own flake.lock
+    # was tested with. Re-point at mistralai/mistral-vibe to track upstream.
+    mistral-vibe.url = "github:stamnostomp/mistral-vibe";
+
+    # Hermes Agent (NousResearch). Packaged upstream with uv2nix; like
+    # mistral-vibe we do NOT make its nixpkgs follow ours, so it builds
+    # against the nixpkgs rev its own flake.lock was tested with.
+    hermes-agent.url = "github:NousResearch/hermes-agent";
+
+    # Millennium (Steam client mod loader, official NixOS packaging).
+    # Provides pkgs.millennium-steam: the regular Steam package wrapped with
+    # the Millennium loader libs. Its own flake.lock pins the source rev and
+    # the bun rev used for its fixed-output deps, so we deliberately do NOT
+    # make its nixpkgs follow ours.
+    millennium = {
+      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    };
   };
 
   outputs =
@@ -83,6 +103,8 @@
       zen-browser,
       deadlock-mod-manager,
       hyprland-remote-portal,
+      millennium,
+      hermes-agent,
       ...
     }@inputs:
     let
@@ -90,6 +112,9 @@
       overlays = [
         # Use the new NUR overlay syntax
         nur.overlays.default
+
+        # Millennium: provides pkgs.millennium and pkgs.millennium-steam
+        millennium.overlays.default
 
         # Pulsar mouse tool (provides pkgs.pulsar-mouse-linux)
         pulsar-mouse-linux.overlays.default
@@ -101,11 +126,12 @@
           firefox-everblush-theme =
             firefox-everblush-theme.packages.${prev.stdenv.hostPlatform.system}.default;
 
-          # Vendored from nixpkgs master commit c399e1b ("opencode: fix hash"):
-          # the 2.2.5 node_modules hash changed upstream after our pinned
-          # nixpkgs snapshot (2026-11-03.1d06008) was cut, breaking rebuilds.
-          # Remove this override once nixpkgs is bumped past c399e1b.
-          opencode = final.callPackage ./pkgs/opencode/package.nix { };
+          # NOTE: the vendored ./pkgs/opencode/package.nix override that used to
+          # live here is gone: it pinned opencode 2.2.5 with a hand-patched
+          # node_modules hash from nixpkgs master commit c399e1b. Upstream
+          # nixpkgs is now well past that commit and ships a newer opencode
+          # (2.4.1), so we use the upstream package again. pkgs/opencode/ is
+          # left in place but is no longer referenced.
         })
       ];
       pkgs = import nixpkgs {
@@ -239,6 +265,8 @@
         firefox-theme = firefox-everblush-theme.packages.${system}.default;
         # Direct handle on the upstream flake package (see update-dmm alias)
         deadlock-mod-manager = deadlock-mod-manager.packages.${system}.default;
+        mistral-vibe = inputs.mistral-vibe.packages.${system}.default;
+        hermes-agent = inputs.hermes-agent.packages.${system}.default;
       };
 
       # Add specific shells for each target

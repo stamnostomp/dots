@@ -92,9 +92,12 @@ in
   # Fish shell
   programs.fish.enable = true;
 
-  # Steam
+  # Steam — wrapped with the Millennium client mod loader (theme/plugin
+  # support). The wrapper symlinks Millennium's bootstrap libs over
+  # libXtst.so.6 in the Steam runtime dirs on first launch.
   programs.steam = {
     enable = true;
+    package = pkgs.millennium-steam;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };

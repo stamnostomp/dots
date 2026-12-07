@@ -1,0 +1,9 @@
+{
+  "name": "Everblush",
+  "author": "stamno",
+  "description": "Minimal dark Everblush theme for the Steam client. Colors are injected from the NixOS config palette (modules/theme-colors.nix).",
+  "version": "1.0.0",
+  "tags": ["everblush", "dark", "minimal"],
+  "UseDefaultPatches": true,
+  "Steam-WebKit": "webkit.css"
+}

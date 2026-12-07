@@ -390,6 +390,57 @@ in
     '';
   };
 
+  # Steam client skin (loaded by the Millennium mod loader, see
+  # programs.steam.package in modules/system/desktop.nix). The CSS files in
+  # ./theme/steam use @placeholders@ that are substituted here from the
+  # central Everblush palette, so the Steam skin always tracks theme.colors.
+  home.file =
+    let
+      c = theme.colors;
+      vars = {
+        background = c.background;
+        foreground = c.foreground;
+        black = c.black;
+        red = c.red;
+        green = c.green;
+        yellow = c.yellow;
+        blue = c.blue;
+        magenta = c.magenta;
+        cyan = c.cyan;
+        white = c.white;
+        brightBlack = c.brightBlack;
+        brightCyan = c.brightCyan;
+        font = theme.font;
+      };
+      themeFiles = [
+        "skin.json"
+        "libraryroot.custom.css"
+        "friends.custom.css"
+        "bigpicture.custom.css"
+        "webkit.css"
+      ];
+      # builtins.replaceStrings (unlike pkgs.replaceVars) does not error when a
+      # placeholder is absent from a given file, so one shared var set works
+      # for all theme files.
+      subst = f: builtins.replaceStrings
+        (map (k: "@${k}@") (builtins.attrNames vars))
+        (map (k: vars.${k}) (builtins.attrNames vars))
+        (builtins.readFile (./theme/steam + "/${f}"));
+      mkEntries =
+        prefix:
+        lib.listToAttrs (
+          map (f: {
+            name = "${prefix}/Everblush/${f}";
+            value.text = subst f;
+          }) themeFiles
+        );
+    in
+    # Millennium 3.x scans <steam>/millennium/themes; older loaders and SFP
+    # use <steam>/steamui/skins. Install into both so the skin is found
+    # regardless of loader version.
+    (mkEntries ".local/share/Steam/millennium/themes")
+    // (mkEntries ".local/share/Steam/steamui/skins");
+
   # Update Hyprland configuration with the theme colors (Lua form, appended
   # after settings like the previous hyprlang block was).
   wayland.windowManager.hyprland.extraConfig = ''
@@ -416,8 +467,17 @@ in
   # ${pkgs.imagemagick}/bin/magick -size 1920x1080 gradient:${theme.colors.background}-${theme.colors.black} ~/.config/hypr/wallpaper.png
   home.activation.generateWallpaper = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.config/hypr
-    # Create a simple gradient wallpaper without text annotation
-    cp theme/wallpaper.png ~/.config/hypr/wallpaper.png
+    # Copy the wallpaper from the nix store into place (used by hyprpaper.conf
+    # preloading at next startup)
+    cp ${./theme/wallpaper.png} ~/.config/hypr/wallpaper.png
+    # If a session is running, tell hyprpaper to load the store path directly.
+    # hyprpaper caches preloaded images, so re-pointing it at a brand-new path
+    # forces it to actually read the new file instead of showing the stale one.
+    if command -v hyprctl &>/dev/null && pgrep -x Hyprland &>/dev/null && pgrep -x hyprpaper &>/dev/null; then
+      for mon in $(hyprctl monitors | grep '^Monitor' | cut -d' ' -f2); do
+        hyprctl hyprpaper wallpaper "$mon,${./theme/wallpaper.png}" || true
+      done
+    fi
   '';
 
   # Add scripts and packages

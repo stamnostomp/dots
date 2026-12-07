@@ -22,10 +22,12 @@ in
   };
 
   config = mkIf cfg.enable {
-    # Install Emacs with native compilation and wayland support
+    # Install Emacs with native compilation and pgtk (Wayland-native) support.
+    # pgtk gives proper Wayland rendering AND background-only transparency
+    # via the `alpha-background' frame parameter (see doom-d config.el).
     programs.emacs = {
       enable = true;
-      package = pkgs.emacs;
+      package = pkgs.emacs-pgtk;
     };
 
     # Set up environment variables - improved for nix-shell support

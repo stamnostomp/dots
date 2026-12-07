@@ -1,0 +1,51 @@
+/* Everblush — Friends list / chat windows (Millennium) */
+
+:root {
+  color-scheme: dark;
+
+  --eb-bg: @background@;
+  --eb-panel: @black@;
+  --eb-raised: @brightBlack@;
+  --eb-fg: @foreground@;
+  --eb-muted: @white@;
+  --eb-accent: @cyan@;
+  --eb-link: @blue@;
+  --eb-ok: @green@;
+}
+
+html,
+body,
+.friendsui-container {
+  background: var(--eb-bg) !important;
+  color: var(--eb-fg) !important;
+  font-family: @font@;
+}
+
+a {
+  color: var(--eb-link) !important;
+}
+
+::selection {
+  background: var(--eb-accent) !important;
+  color: var(--eb-bg) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--eb-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--eb-raised);
+  border-radius: 5px;
+}
+
+input[type="text"],
+input:not([type]),
+textarea {
+  background: var(--eb-panel) !important;
+  color: var(--eb-fg) !important;
+  border: 1px solid var(--eb-raised) !important;
+  border-radius: 4px;
+}
