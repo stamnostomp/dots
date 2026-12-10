@@ -80,7 +80,6 @@
     just
     direnv
     nix-direnv
-    inputs.mistral-vibe.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # System monitoring/tools
     mission-center
@@ -130,7 +129,6 @@
     # Other utilities
     xdg-utils
     libnotify
-    mpv
 
     # Games
     # millennium-steam = Steam wrapped with the Millennium mod loader

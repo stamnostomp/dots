@@ -11,10 +11,13 @@ let
   # Central theme definitions (colors, cursor name/size, font stack)
   themeDef = import ../../modules/theme-colors.nix;
 
-  # Theme configuration - Everblush GTK theme (built from pkgs/everblush-gtk via overlay)
+  # Theme configuration. The Everblush GTK theme package (pkgs/everblush-gtk)
+  # was removed together with its flake input; the monochrome palette from
+  # modules/theme-colors.nix is used directly (see colors below). GTK apps get
+  # the system/Breeze dark theme unless a host overrides it.
   theme = {
-    name = "Everblush";
-    package = pkgs.everblush-gtk;
+    name = "Breeze-Dark";
+    package = pkgs.kdePackages.breeze;
     # Classic black macOS arrow (apple-cursor ships "macOS" and "macOS-White")
     cursor = themeDef.cursor // {
       package = pkgs.apple-cursor;

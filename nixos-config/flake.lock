@@ -36,40 +36,6 @@
         "type": "github"
       }
     },
-    "everblush-gtk": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./pkgs/everblush-gtk",
-        "type": "path"
-      },
-      "original": {
-        "path": "./pkgs/everblush-gtk",
-        "type": "path"
-      },
-      "parent": []
-    },
-    "firefox-everblush-theme": {
-      "inputs": {
-        "flake-utils": "flake-utils_3",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "path": "./pkgs/firefox-everblush-theme",
-        "type": "path"
-      },
-      "original": {
-        "path": "./pkgs/firefox-everblush-theme",
-        "type": "path"
-      },
-      "parent": []
-    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -593,8 +559,6 @@
     "root": {
       "inputs": {
         "deadlock-mod-manager": "deadlock-mod-manager",
-        "everblush-gtk": "everblush-gtk",
-        "firefox-everblush-theme": "firefox-everblush-theme",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
         "hyprland-remote-portal": "hyprland-remote-portal",

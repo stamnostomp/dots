@@ -43,15 +43,6 @@
   # Desktops usually don't need aggressive power management like TLP
   services.power-profiles-daemon.enable = true; # This is fine for desktop, but disable if using TLP
 
-  # Open firewall ports for deluge (optional, for remote access)
-  networking.firewall = {
-    allowedTCPPorts = [
-      8112 # Deluge web UI
-      58846 # Deluge daemon
-    ];
-    allowedUDPPorts = [ 58846 ];
-  };
-
   # Enable Bluetooth
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
@@ -97,7 +88,6 @@
     # Development
     gcc
     gnumake
-    deluge
   ];
 
   # Fish shell

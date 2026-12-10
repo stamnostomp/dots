@@ -15,26 +15,32 @@
 
   colors = {
     background = "#141b1e";
+    surface = "#232a2d";
+    raised = "#2d3437";
+    border = "#3b4448";
     foreground = "#dadada";
+    muted = "#9aa3a5";
+    focus = "#67b0e8";
     cursor = "#dadada";
     black = "#232a2d";
+    # Monochrome palette - red/yellow only for errors/warnings
     red = "#e57474";
     green = "#8ccf7e";
     yellow = "#e5c76b";
     blue = "#67b0e8";
-    magenta = "#c47fd5";
-    cyan = "#6cbfbf";
-    white = "#b3b9b8";
+    magenta = "#9aa3a5";
+    cyan = "#9aa3a5";
+    white = "#dadada";
     brightBlack = "#2d3437";
-    brightRed = "#ef7e7e";
-    brightGreen = "#96d988";
-    brightYellow = "#f4d67a";
-    brightBlue = "#71baf2";
-    brightMagenta = "#ce89df";
-    brightCyan = "#67cbe7";
-    brightWhite = "#bdc3c2";
+    brightRed = "#e57474";
+    brightGreen = "#8ccf7e";
+    brightYellow = "#e5c76b";
+    brightBlue = "#67b0e8";
+    brightMagenta = "#9aa3a5";
+    brightCyan = "#9aa3a5";
+    brightWhite = "#dadada";
 
     # New light background for waybar
-    waybarbg = "#232a2d"; # Using the black color as a lighter background
+    waybarbg = "#232a2d";
   };
 }

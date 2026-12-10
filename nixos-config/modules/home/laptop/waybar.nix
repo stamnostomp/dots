@@ -36,6 +36,7 @@ in
               "custom/left", "cpu", "custom/right", "custom/space",
               "custom/left", "memory", "custom/right", "custom/space",
               "custom/left", "disk", "custom/right", "custom/space",
+              "custom/left", "mpris", "custom/right", "custom/space",
               "custom/left", "pulseaudio", "custom/right", "custom/space",
               "custom/left", "custom/battery", "custom/right", "custom/space",
               "custom/left", "network", "custom/right", "custom/space",
@@ -93,6 +94,16 @@ in
               "interval": 30,
               "format": "󰋊 {percentage_used}%",
               "path": "/"
+          },
+
+          "mpris": {
+              "format": "{player-icon} {title} - {artist}",
+              "format-paused": "{status-icon} <i>{title}</i>",
+              "player-icons": { "default": "music" },
+              "on-click": "playerctl play-pause",
+              "on-scroll-up": "playerctl previous",
+              "on-scroll-down": "playerctl next",
+              "status-icons": { "paused": "paused", "playing": "playing" }
           },
 
           "pulseaudio": {

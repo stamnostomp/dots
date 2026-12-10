@@ -5,6 +5,7 @@
   lib,
   inputs,
   hostname ? "desktop",
+  desktopEnvironment ? "hyprland",
   ...
 }:
 
@@ -15,44 +16,43 @@ let
 in
 {
   imports = [
-    # Import home-manager modules for different components
+    # Import Home Manager modules shared by all configurations
     ./programs.nix
     ./theme.nix
-
-    # Import shell modules (common to both)
     ../../modules/home/shell
-    
-    # Import terminal modules (common to both)
     ../../modules/home/terminal/alacritty.nix
     ../../modules/home/terminal/kitty.nix
-    
-    # Import browser modules (common to both)
     ../../modules/home/browser/firefox.nix
-
-    # Import Doom Emacs module (common to both)
     ../../modules/home/editors/doom-emacs.nix
-
-    # CAD tooling (KiCad + declarative global library tables)
     ../../modules/home/cad/kicad.nix
-
-    # Conditional imports based on hostname
   ] ++ (if isLaptop then [
-    # Laptop-specific modules
+    # Laptop-specific modules and shared notifications/audio
     ../../modules/home/laptop
-    # Import only the desktop modules that don't conflict
     ../../modules/home/desktop/dunst.nix
     ../../modules/home/desktop/audio.nix
-    # Note: NOT importing ../../modules/home/desktop/hyprland.nix to avoid conflicts
-    # The laptop modules will handle Hyprland configuration
+  ] else if desktopEnvironment == "hyprland" then [
+    # Includes Hyprland, Waybar, notifications, and audio
+    ../../modules/home/desktop  # hyprland + waybar + dunst + audio
   ] else [
-    # Desktop-specific modules
-    ../../modules/home/desktop
-  ]);
+    # Non-Hyprland sessions: Plasma uses its native notification server,
+    # so the shared dunst daemon is only appended for Openbox/dwm below.
+    ../../modules/home/desktop/audio.nix
+    ../../modules/home/desktops/${desktopEnvironment}.nix
+  ])
+  # Shared dunst only for the lightweight X11 sessions; Plasma uses its
+  # native notification daemon and Hyprland imports its own dunst config.
+  ++ lib.optional (builtins.elem desktopEnvironment [ "openbox" "dwm" ])
+    ../../modules/home/desktop/dunst.nix;
+
 
   # Home Manager basics
   home.username = "stamno";
   home.homeDirectory = "/home/stamno";
   home.stateVersion = "25.05";
+
+  # Removable-media automounting for every session. The system side
+  # (services.udisks2 + gvfs) lives in modules/system/base.nix.
+  services.udiskie.enable = true;
 
   # Let Home Manager install and manage itself
   programs.home-manager.enable = true;

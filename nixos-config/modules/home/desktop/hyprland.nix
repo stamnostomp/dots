@@ -23,8 +23,8 @@ in
   wayland.windowManager.hyprland = {
     enable = true;
     # Use system portals (xdg-desktop-portal-hyprland + hyprland-remote-portal
-    # from NixOS) instead of HM's portal wrapper, which hides system portals
-    # and breaks KDE Connect remote input.
+    # from modules/system/desktops/hyprland.nix) instead of HM's portal
+    # wrapper, which hides system portals and breaks KDE Connect remote input.
     portalPackage = null;
     # Lua config (hyprlang is deprecated since Hyprland 0.55).
     # Generates $XDG_CONFIG_HOME/hypr/hyprland.lua.
@@ -63,7 +63,7 @@ in
         { _args = [ "XCURSOR_SIZE" "${toString cursorTheme.size}" ]; }
         { _args = [ "XCURSOR_THEME" cursorTheme.name ]; }
         { _args = [ "WLR_NO_HARDWARE_CURSORS" "1" ]; } # Needed for NVIDIA
-        { _args = [ "GTK_THEME" "Everblush" ]; } # Set GTK theme
+        { _args = [ "GTK_THEME" "Breeze-Dark" ]; } # Set GTK theme
         { _args = [ "GTK2_RC_FILES" "${config.xdg.configHome}/gtk-2.0/gtkrc:${config.home.homeDirectory}/.gtkrc-2.0" ]; }
         {
           _args = [
@@ -89,11 +89,9 @@ in
                 hl.exec_cmd("hyprcursor")
                 hl.exec_cmd("hyprctl setcursor ${cursorTheme.name} ${toString cursorTheme.size}")
                 hl.exec_cmd("waybar")
-                hl.exec_cmd("dunst")
                 hl.exec_cmd("hyprpaper")
                 hl.exec_cmd("nm-applet --indicator")
                 hl.exec_cmd("blueman-applet")
-                hl.exec_cmd("kdeconnect-app")
               end
             '')
           ];

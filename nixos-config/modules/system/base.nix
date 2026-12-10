@@ -71,21 +71,8 @@
     publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDjDVf/mTMhHY1H3dgrisQa/sVNlBPT6yy+Kd0hO3Lp5";
   };
 
-  #security config
-  security.sudo = {
-    enable = true;
-    extraRules = [
-      {
-        groups = [ "wheel" ];
-        commands = [
-          {
-            command = "ALL";
-            options = [ "NOPASSWD" ]; # No password will be required
-          }
-        ];
-      }
-    ];
-  };
+  # security config: sudo requires a password (no NOPASSWD wheel rule)
+  security.sudo.enable = true;
   # System packages
   environment.systemPackages = with pkgs; [
     # Basic utilities
@@ -126,6 +113,10 @@
 
   # System services
   services.openssh.enable = true;
+
+  # Automount removable media (USB drives) via udisks2 + gvfs.
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
 
   services.udev.extraRules = ''
     # ESP32-S3 normal mode

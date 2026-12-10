@@ -27,18 +27,6 @@
     # Add NUR (Nix User Repository)
     nur.url = "github:nix-community/NUR";
 
-    # Package overrides and custom packages
-    everblush-gtk = {
-      url = "path:./pkgs/everblush-gtk";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Firefox Everblush theme
-    firefox-everblush-theme = {
-      url = "path:./pkgs/firefox-everblush-theme";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Pulsar gaming mouse configuration tool (GUI + CLI)
     pulsar-mouse-linux = {
       url = "github:packerlschupfer/pulsar-mouse-linux";
@@ -72,8 +60,8 @@
     # Mistral Vibe (CLI coding agent) — our fork (features ported from
     # opencode/pi/hermes). Packaged with uv2nix; we do NOT make its nixpkgs
     # follow ours, so it builds against the nixpkgs rev its own flake.lock
-    # was tested with. Re-point at mistralai/mistral-vibe to track upstream.
     mistral-vibe.url = "github:stamnostomp/mistral-vibe";
+    # was tested with. Re-point at mistralai/mistral-vibe to track upstream.
 
     # Hermes Agent (NousResearch). Packaged upstream with uv2nix; like
     # mistral-vibe we do NOT make its nixpkgs follow ours, so it builds
@@ -97,8 +85,6 @@
       home-manager,
       nixos-hardware,
       nur,
-      everblush-gtk,
-      firefox-everblush-theme,
       pulsar-mouse-linux,
       zen-browser,
       deadlock-mod-manager,
@@ -121,11 +107,6 @@
 
         # Add our custom packages overlay
         (final: prev: {
-          # Custom packages from our flake inputs
-          everblush-gtk = everblush-gtk.packages.${prev.stdenv.hostPlatform.system}.default;
-          firefox-everblush-theme =
-            firefox-everblush-theme.packages.${prev.stdenv.hostPlatform.system}.default;
-
           # NOTE: the vendored ./pkgs/opencode/package.nix override that used to
           # live here is gone: it pinned opencode 2.2.5 with a hand-patched
           # node_modules hash from nixpkgs master commit c399e1b. Upstream
@@ -139,49 +120,23 @@
         config.allowUnfree = true;
       };
 
-      # Function to make system configuration with given hostname
-      mkSystem =
-        hostname:
+      # Shared host configuration with an explicitly selected desktop session.
+      mkSystem = hostname: desktopEnvironment:
         let
-          # Define modules based on hostname
           hostModules =
-            if hostname == "laptop" then
-              [
-                # Include ThinkPad T480 module - it's similar to T470
-                nixos-hardware.nixosModules.lenovo-thinkpad-t480
-                # Add basic laptop configs
-                ./hosts/${hostname}/hardware.nix
-                ./hosts/${hostname}
-              ]
-            else
-              [
-                # Desktop modules
-                ./hosts/${hostname}/hardware.nix
-                ./hosts/${hostname}
-              ];
+            (if hostname == "laptop" then [ nixos-hardware.nixosModules.lenovo-thinkpad-t480 ] else [ ])
+            ++ [ ./hosts/${hostname}/hardware.nix ./hosts/${hostname} ];
+          desktopModule = ./modules/system/desktops/${desktopEnvironment}.nix;
         in
         nixpkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit inputs hostname;
-          };
+          specialArgs = { inherit inputs hostname desktopEnvironment; };
           modules = hostModules ++ [
-            # System modules
-            ./modules/system
-
-            # Override hostname here to be explicit
+            desktopModule
             {
               nixpkgs.hostPlatform = system;
               networking.hostName = hostname;
-            }
-
-            # Make flake inputs available in NixOS
-            {
               _module.args.inputs = inputs;
               _module.args.self = self;
-            }
-
-            # Custom package overlays (also used by the standalone homeConfigurations pkgs above)
-            {
               nixpkgs.overlays = overlays;
               nix.settings = {
                 extra-substituters = [ "https://deadlock-mod-manager.cachix.org" ];
@@ -189,50 +144,26 @@
                   "deadlock-mod-manager.cachix.org-1:wUjtzL6yN2i9zTq1YrXHBr0mx3LP7tBGsosk3N+/A/M="
                 ];
               };
-            }
-
-            # Zen Browser (from wiki.nixos.org/wiki/Zen_Browser, System setup)
-            {
-              environment.systemPackages = [
-                inputs.zen-browser.packages."${system}".default
-              ];
-            }
-
-            # Include home-manager as a module
-            home-manager.nixosModules.home-manager
-            {
+              environment.systemPackages = [ inputs.zen-browser.packages."${system}".default ];
               home-manager = {
                 useGlobalPkgs = true;
                 backupFileExtension = "backup";
                 useUserPackages = true;
-              };
-              home-manager.extraSpecialArgs = {
-                inherit inputs hostname;
-              };
-              # Import the user-specific configuration
-              home-manager.users.stamno = import ./home/stamno;
-            }
-
-            # Include Hyprland as a module
-            {
-              programs.hyprland = {
-                enable = true;
-                xwayland.enable = true;
-                # UWSM wraps the session so it sets up XDG/Wayland env, the
-                # D-Bus activation environment, and graphical-session.target
-                # (xdg-desktop-portal). Launching bare `Hyprland` from the
-                # display manager left these unset, breaking portal-dependent apps.
-                withUWSM = true;
+                extraSpecialArgs = { inherit inputs hostname desktopEnvironment; };
+                users.stamno = import ./home/stamno;
               };
             }
+            home-manager.nixosModules.home-manager
           ];
         };
     in
     {
-      # NixOS configurations
       nixosConfigurations = {
-        "desktop" = mkSystem "desktop";
-        "laptop" = mkSystem "laptop";
+        desktop-hyprland = mkSystem "desktop" "hyprland";
+        desktop-plasma = mkSystem "desktop" "plasma";
+        desktop-openbox = mkSystem "desktop" "openbox";
+        desktop-dwm = mkSystem "desktop" "dwm";
+        laptop = mkSystem "laptop" "hyprland";
       };
 
       # Standalone home-manager configuration for non-NixOS systems
@@ -242,6 +173,7 @@
           extraSpecialArgs = {
             inherit inputs;
             hostname = "desktop";
+            desktopEnvironment = "hyprland";
           };
           modules = [
             ./home/stamno
@@ -253,6 +185,7 @@
           extraSpecialArgs = {
             inherit inputs;
             hostname = "laptop";
+            desktopEnvironment = "hyprland";
           };
           modules = [
             ./home/stamno
@@ -261,11 +194,8 @@
       };
 
       packages.${system} = {
-        everblush-gtk = everblush-gtk.packages.${system}.default;
-        firefox-theme = firefox-everblush-theme.packages.${system}.default;
         # Direct handle on the upstream flake package (see update-dmm alias)
         deadlock-mod-manager = deadlock-mod-manager.packages.${system}.default;
-        mistral-vibe = inputs.mistral-vibe.packages.${system}.default;
         hermes-agent = inputs.hermes-agent.packages.${system}.default;
       };
 
@@ -288,7 +218,7 @@
 
             # Create helpful aliases that explicitly specify the hostname
             alias ll="ls -la"
-            alias rebuild-desktop="nixos-rebuild switch --flake .#desktop"
+            alias rebuild-desktop="nixos-rebuild switch --flake .#desktop-hyprland"
             alias rebuild-laptop="nixos-rebuild switch --flake .#laptop"
             alias check="nix flake check"
             # Bump the deadlock-mod-manager input to the newest upstream release
@@ -323,7 +253,7 @@
 
             # Create helpful aliases
             alias ll="ls -la"
-            alias rebuild="nixos-rebuild switch --flake .#desktop"
+            alias rebuild="nixos-rebuild switch --flake .#desktop-hyprland"
             alias check="nix flake check"
 
             exec ${pkgs.fish}/bin/fish

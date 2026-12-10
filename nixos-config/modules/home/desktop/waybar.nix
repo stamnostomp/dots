@@ -10,6 +10,35 @@ let
   # Import colors from the theme module
   colorsDef = import ../../../modules/theme-colors.nix;
   colors = colorsDef.colors;
+  # hex color + alpha -> rgba() CSS color
+  hexA = hex: a:
+    let
+      r = builtins.substring 1 2 hex;
+      g = builtins.substring 3 2 hex;
+      b = builtins.substring 5 2 hex;
+      hexValue = {
+        "0" = 0;
+        "1" = 1;
+        "2" = 2;
+        "3" = 3;
+        "4" = 4;
+        "5" = 5;
+        "6" = 6;
+        "7" = 7;
+        "8" = 8;
+        "9" = 9;
+        "a" = 10;
+        "b" = 11;
+        "c" = 12;
+        "d" = 13;
+        "e" = 14;
+        "f" = 15;
+      };
+      toDec = h:
+        hexValue.${builtins.substring 0 1 (lib.toLower h)} * 16
+        + hexValue.${builtins.substring 1 1 (lib.toLower h)};
+    in
+    "rgba(${toString (toDec r)}, ${toString (toDec g)}, ${toString (toDec b)}, ${toString a})";
 in
 {
   # Waybar configuration
@@ -25,10 +54,12 @@ in
       {
           "layer": "top",
           "position": "top",
-          "height": 24,
+          "height": 28,
           "spacing": 0,
-          "margin-top": 0,
+          "margin-top": 8,
           "margin-bottom": 0,
+          "margin-left": 8,
+          "margin-right": 8,
 
           "modules-left": ["custom/space", "custom/left", "hyprland/workspaces", "custom/right"],
           "modules-center": ["custom/left", "hyprland/window", "custom/right"],
@@ -36,6 +67,7 @@ in
               "custom/left", "cpu", "custom/right", "custom/space",
               "custom/left", "memory", "custom/right", "custom/space",
               "custom/left", "disk", "custom/right", "custom/space",
+              "custom/left", "mpris", "custom/right", "custom/space",
               "custom/left", "pulseaudio", "custom/right", "custom/space",
               "custom/left", "hyprland/language", "custom/right", "custom/space",
               "custom/left", "clock", "custom/right", "custom/space",
@@ -97,6 +129,16 @@ in
               "path": "/"
           },
 
+          "mpris": {
+              "format": "{player-icon} {title} - {artist}",
+              "format-paused": "{status-icon} <i>{title}</i>",
+              "player-icons": { "default": "" },
+              "on-click": "playerctl play-pause",
+              "on-scroll-up": "playerctl previous",
+              "on-scroll-down": "playerctl next",
+              "status-icons": { "paused": "", "playing": "" }
+          },
+
           "pulseaudio": {
               "format": "{icon} {volume}%",
               "format-muted": "󰝟 Muted",
@@ -145,87 +187,67 @@ in
           font-family: ${colorsDef.font};
           font-size: 13px;
           border: none;
-          border-radius: 0;
       }
 
+      /* Floating monochrome island */
       window#waybar {
-          background-color: ${colors.waybarbg};
-          color: #dadada;
-      }
-
-      #workspaces button {
-          padding: 0 5px;
-          background: transparent;
-          color: #dadada;
-      }
-
-      #workspaces button.active {
-          background-color: #32302f;
-          color: #dadada;
-          border-bottom: 2px solid #427b58;
-      }
-
-      #workspaces button:hover {
-          background: rgba(50, 48, 47, 0.5);
-      }
-
-      #window {
-          padding: 0 10px;
-      }
-
-      #cpu {
-          color: #83a598;
-      }
-
-      #memory {
-          color: #d3869b;
-      }
-
-      #disk {
-          color: #8ec07c;
-      }
-
-      #pulseaudio {
-          color: #fabd3f;
-      }
-
-      #clock {
-          color: #b8bb26;
-      }
-
-      #language {
-          color: #fe8019;
-      }
-
-      #custom-left {
-          font-size: 20px;
-          color: ${colors.waybarbg};
-          background-color: transparent;
-          margin: 0;
-          padding: 0;
-      }
-
-      #custom-right {
-          font-size: 20px;
-          color: ${colors.waybarbg};
-          background-color: transparent;
-          margin: 0;
-          padding: 0;
-      }
-
-      /* Module styling */
-      #cpu, #memory, #disk, #pulseaudio, #language, #clock {
-          padding: 0 10px;
-          background-color: ${colors.waybarbg};
+          background-color: ${hexA colors.background 0.82};
+          color: ${colors.foreground};
+          border: 1px solid ${colors.border};
+          border-radius: 12px;
       }
 
       #workspaces {
-          background-color: ${colors.waybarbg};
-          padding: 0 5px;
+          background-color: ${colors.surface};
+          border-radius: 8px;
+          padding: 0 6px;
+          margin: 3px;
+      }
+
+      #workspaces button {
+          padding: 0 6px;
+          background: transparent;
+          color: ${colors.muted};
+          border-radius: 6px;
+      }
+
+      #workspaces button.active {
+          background-color: ${colors.raised};
+          color: ${colors.foreground};
+          border-bottom: 2px solid ${colors.foreground};
+      }
+
+      #workspaces button:hover {
+          background: ${hexA colors.raised 0.6};
       }
 
       #window {
-          background-color: ${colors.waybarbg};
+          padding: 0 10px;
+          color: ${colors.foreground};
+      }
+
+      #cpu, #memory, #disk, #pulseaudio, #language, #clock {
+          padding: 0 10px;
+          color: ${colors.muted};
+      }
+
+      #cpu { color: ${colors.foreground}; }
+      #pulseaudio.muted { color: ${colors.muted}; }
+
+      #tray {
+          padding: 0 8px;
+      }
+
+      #custom-left, #custom-right {
+          font-size: 18px;
+          color: ${colors.muted};
+          background-color: transparent;
+          margin: 0;
+          padding: 0 2px;
+      }
+
+      #custom-space {
+          color: ${colors.muted};
       }
     '';
   };
