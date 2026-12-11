@@ -58,7 +58,7 @@ in
         { _args = [ "XCURSOR_SIZE" "${toString cursorTheme.size}" ]; }
         { _args = [ "XCURSOR_THEME" cursorTheme.name ]; }
         { _args = [ "WLR_NO_HARDWARE_CURSORS" "1" ]; } # May be needed for some laptop GPUs
-        { _args = [ "GTK_THEME" "Everblush" ]; }
+        { _args = [ "GTK_THEME" "Breeze-Dark" ]; }
         { _args = [ "GTK2_RC_FILES" "${config.xdg.configHome}/gtk-2.0/gtkrc:${config.home.homeDirectory}/.gtkrc-2.0" ]; }
         {
           _args = [

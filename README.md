@@ -61,7 +61,6 @@ nixos-config/
 │       └── hardware.nix      # Hardware-specific configuration
 └── pkgs/                     # Custom packages
     ├── doom-config/          # Packaged Doom Emacs configuration
-    ├── everblush-gtk/        # Everblush GTK theme
     └── firefox-everblush-theme/ # Firefox Everblush theme
 ```
 
@@ -79,11 +78,5 @@ nixos-config/
 - `SUPER + M`: File Manager
 - `SUPER + P`: Audio Mixer
 - `ALT + S`: Screenshot region
-
-## Dotfiles
-
-```nix
-inputs.everblush-gtk.url = "github:Everblush/gtk";
-```
 
 Repo coming soon™️

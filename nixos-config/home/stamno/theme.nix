@@ -496,6 +496,23 @@ in
     # doesn't need them, so strip them.
     # (postFixup, not postInstall: cherry's custom installPhase skips hooks)
     (cherry.overrideAttrs (old: {
+      # $src is fetchFromGitHub's already-unpacked directory tree
+      # (read-only 555, epoch-1970); stdenv's default unpackPhase copies it
+      # with `cp -r --preserve=timestamps --reflink=auto`, which fails
+      # setting permissions on it. Copy its contents with plain cp into
+      # ./source and point sourceRoot there instead. (dontUnpack+preBuild
+      # cannot work: the preBuild hook only runs inside stdenv's default
+      # buildPhase, which cherry overrides.) chmod -R u+w mirrors the
+      # default unpackPhase: a plain cp of a 555 tree stays read-only, but
+      # patchShebangs/make.sh must write *.otb in sourceRoot.
+      unpackPhase = ''
+        runHook preUnpack
+        mkdir -p source
+        cp -r -- $src/. source/
+        chmod -R u+w -- source
+        sourceRoot=$PWD/source
+        runHook postUnpack
+      '';
       postFixup = (old.postFixup or "") + ''
         rm -f $out/share/fonts/misc/fonts.dir $out/share/fonts/misc/fonts.scale
       '';
