@@ -27,7 +27,7 @@ in
     enable = true;
     windowManager.dwm.enable = true;
     displayManager.lightdm.enable = true;
-    displayManager.sessionPackages = [ dwmSession ];
   };
+  services.displayManager.sessionPackages = [ dwmSession ];
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 }

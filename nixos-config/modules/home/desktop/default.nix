@@ -41,8 +41,8 @@
       grimblast
       # Clipboard utilities
       wl-clipboard
-      # System tools
-      pavucontrol
+      # NOTE: pavucontrol removed here (audit Step3) - pulsemixer is the
+      # single mixer, see modules/home/desktop/audio.nix.
     ];
 
     services.dunst.enable = lib.mkDefault true;

@@ -82,7 +82,7 @@ in
   # libXtst.so.6 in the Steam runtime dirs on first launch.
   programs.steam = {
     enable = true;
-    package = pkgs.millennium-steam;
+    package = pkgs.steam;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
   };

@@ -29,27 +29,6 @@
     '';
   };
 
-  # Install some commonly used Flatpaks at system level (optional)
-  systemd.services.install-flatpak-apps = {
-    wantedBy = [ "multi-user.target" ];
-    wants = [ "flatpak-repo.service" ];
-    after = [ "flatpak-repo.service" ];
-    path = [ pkgs.flatpak ];
-    script = ''
-      # Install some useful applications
-      # flatpak install -y flathub org.mozilla.firefox
-      # flatpak install -y flathub com.spotify.Client
-      # flatpak install -y flathub org.signal.Signal
-      # flatpak install -y flathub com.discordapp.Discord
-
-      # Uncomment the apps you want to install automatically
-    '';
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-    };
-  };
-
   # Flatpak management tools
   environment.systemPackages = with pkgs; [
     flatpak

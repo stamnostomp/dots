@@ -124,8 +124,9 @@ in
           gaps_out = 10;
           border_size = 3;
           col = {
-            active_border = "rgba(6cbfbfee)";
-            inactive_border = "rgba(b3b9b8aa)";
+            # Opaque rgb (Hyprland 0.55+ Lua col.active_border rejects rgba hex)
+            active_border = "rgb(6cbfbf)";
+            inactive_border = "rgb(b3b9b8)";
           };
           layout = "dwindle";
           resize_on_border = true;
@@ -325,10 +326,11 @@ in
         { _args = [ (lua ''mod .. " + Up"'') (lua ''hl.dsp.window.move({ x = 0, y = -20, relative = true })'') ]; }
         { _args = [ (lua ''mod .. " + Right"'') (lua ''hl.dsp.window.move({ x = 20, y = 0, relative = true })'') ]; }
 
-        # Volume keys
-        { _args = [ "XF86AudioLowerVolume" (lua ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")'') ]; }
-        { _args = [ "XF86AudioRaiseVolume" (lua ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+")'') ]; }
-        { _args = [ "XF86AudioMute" (lua ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")'') ]; }
+        # Volume keys (notify via volume-notify.sh from audio.nix,
+        # mirroring laptop/function-keys.nix binds)
+        { _args = [ "XF86AudioLowerVolume" (lua ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- && ~/.local/bin/volume-notify.sh")'') ]; }
+        { _args = [ "XF86AudioRaiseVolume" (lua ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && ~/.local/bin/volume-notify.sh")'') ]; }
+        { _args = [ "XF86AudioMute" (lua ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && ~/.local/bin/volume-notify.sh")'') ]; }
         { _args = [ "XF86AudioMicMute" (lua ''hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle")'') ]; }
 
         # Backlight controls

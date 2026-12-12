@@ -29,16 +29,6 @@
     { domain = "@audio"; item = "nice";    type = "-"; value = "-20"; }
   ];
 
-  # Enable sound with Pipewire
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    jack.enable = true;
-  };
-
   # IMPORTANT: Disable power-profiles-daemon if it conflicts with other power management
   # Desktops usually don't need aggressive power management like TLP
   services.power-profiles-daemon.enable = true; # This is fine for desktop, but disable if using TLP

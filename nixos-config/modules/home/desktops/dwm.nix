@@ -183,8 +183,6 @@ let
       [SchemeNorm]         = { "${colors.foreground}", "${colors.background}" },
       [SchemeSel]          = { "${colors.background}", "${colors.muted}" },
       [SchemeOut]          = { "${colors.background}", "${colors.muted}" },
-      [SchemeNormHighlight] = { "${colors.foreground}", "${colors.surface}" },
-      [SchemeSelHighlight] = { "${colors.background}", "${colors.surface}" },
     };
     /* -l option; if nonzero, dmenu uses vertical list with given number of lines */
     static unsigned int lines      = 0;

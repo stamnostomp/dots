@@ -42,8 +42,10 @@ let
 in
 {
   # Waybar configuration
+  # NOTE: enable controlled via mkDefault in desktop/default.nix:29
+  # (custom.desktop.enableHyprlandConfig). Keep package here only;
+  # plain `enable = true` conflicted with the mkDefault pattern.
   programs.waybar = {
-    enable = true;
     package = pkgs.waybar;
   };
 

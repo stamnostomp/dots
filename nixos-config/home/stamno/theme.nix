@@ -451,16 +451,16 @@ in
     hl.config({
       general = {
         col = {
-          active_border = "rgba(6cbfbfee)",
-          inactive_border = "rgba(b3b9b8aa)",
+          active_border = "rgb(6cbfbf)",
+          inactive_border = "rgb(b3b9b8)",
         },
       },
       group = {
         col = {
-          border_active = "rgba(6cbfbfee)",
-          border_inactive = "rgba(b3b9b8aa)",
-          border_locked_active = "rgba(c47fd5ee)",
-          border_locked_inactive = "rgba(2d3437aa)",
+          border_active = "rgb(6cbfbf)",
+          border_inactive = "rgb(b3b9b8)",
+          border_locked_active = "rgb(c47fd5)",
+          border_locked_inactive = "rgb(2d3437)",
         },
       },
     })
