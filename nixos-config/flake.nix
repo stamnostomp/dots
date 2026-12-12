@@ -117,8 +117,8 @@
           # live here is gone: it pinned opencode 2.2.5 with a hand-patched
           # node_modules hash from nixpkgs master commit c399e1b. Upstream
           # nixpkgs is now well past that commit and ships a newer opencode
-          # (2.4.1), so we use the upstream package again. pkgs/opencode/ is
-          # left in place but is no longer referenced.
+          # (2.4.1), so we use the upstream package again. The vendored
+          # pkgs/opencode/package.nix was removed as dead code.
         })
       ];
       pkgs = import nixpkgs {

@@ -427,7 +427,6 @@ let
       libnotify
 
       # Audio control
-      pavucontrol
       pulsemixer
 
       # Network management

@@ -4,7 +4,6 @@
 {
   # Add conferencing tools
   home.packages = with pkgs; [
-    pavucontrol        # Audio controls
     pamixer            # CLI audio mixer
     crosspipe          # Pipewire patchbay
     easyeffects        # Audio processing

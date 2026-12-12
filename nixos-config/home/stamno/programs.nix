@@ -47,7 +47,6 @@
     # Media
     mpv
     imv
-    pavucontrol
     pulsemixer
 
     # Productivity

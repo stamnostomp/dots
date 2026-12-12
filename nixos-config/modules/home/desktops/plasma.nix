@@ -141,9 +141,6 @@ let
 
       # Notification daemon
 
-      # Audio control
-      pavucontrol
-
       # Network management
       networkmanagerapplet
 

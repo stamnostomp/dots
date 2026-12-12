@@ -54,14 +54,8 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # Enable sound with Pipewire
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
+  # PipeWire/rtkit: provided by modules/system/desktop.nix (imported via
+  # ../../modules/system above) — do not redefine here.
 
   # Power management for laptop
   services.thermald.enable = true;

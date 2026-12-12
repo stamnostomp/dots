@@ -42,7 +42,7 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    jack.enable = true; # pipewire module adds jack-libs wrapper + LD_LIBRARY_PATH itself; no explicit pipewire.jack package needed
   };
 
   # Enable OpenGL
@@ -62,7 +62,6 @@ in
 
   # Desktop packages
   environment.systemPackages = with pkgs; [
-    pipewire.jack
     # Desktop utilities
     firefox-bin
     xdg-utils

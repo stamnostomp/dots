@@ -741,7 +741,6 @@ in
     pkgs.scrot
     pkgs.networkmanagerapplet
     pkgs.blueman
-    pkgs.pavucontrol
     pkgs.pulsemixer
     pkgs.libnotify
     pkgs.betterlockscreen
