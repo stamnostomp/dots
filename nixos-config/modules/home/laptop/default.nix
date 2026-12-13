@@ -8,7 +8,6 @@
     ./input.nix
     ./brightness.nix
     ./function-keys.nix
-#    ./hyprland-battery.nix
     ./hypridel.nix
     ./network.nix
     ./dock.nix
