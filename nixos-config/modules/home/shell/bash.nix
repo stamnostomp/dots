@@ -1,5 +1,10 @@
 # modules/home/shell/bash.nix
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Bash configuration

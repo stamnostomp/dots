@@ -7,20 +7,22 @@ let
     exec "$HOME/.nix-profile/bin/dwm-session" "$@"
   '';
 
-  dwmSession = pkgs.runCommand "dwm-session-desktop" { } ''
-    mkdir -p "$out/share/xsessions"
-    cat > "$out/share/xsessions/dwm-custom.desktop" <<EOF
-    [Desktop Entry]
-    Name=Customized dwm
-    Comment=Home Manager configured dwm session
-    Exec=${dwmSessionLauncher}/bin/dwm-session-launcher
-    TryExec=${dwmSessionLauncher}/bin/dwm-session-launcher
-    Type=Application
-    DesktopNames=dwm
-    EOF
-  '' // {
-    providedSessions = [ "dwm-custom" ];
-  };
+  dwmSession =
+    pkgs.runCommand "dwm-session-desktop" { } ''
+      mkdir -p "$out/share/xsessions"
+      cat > "$out/share/xsessions/dwm-custom.desktop" <<EOF
+      [Desktop Entry]
+      Name=Customized dwm
+      Comment=Home Manager configured dwm session
+      Exec=${dwmSessionLauncher}/bin/dwm-session-launcher
+      TryExec=${dwmSessionLauncher}/bin/dwm-session-launcher
+      Type=Application
+      DesktopNames=dwm
+      EOF
+    ''
+    // {
+      providedSessions = [ "dwm-custom" ];
+    };
 in
 {
   services.xserver = {

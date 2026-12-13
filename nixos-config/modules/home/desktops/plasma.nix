@@ -148,8 +148,6 @@ let
       blueman
     ];
 
-
-
     # Keybinding reference for Plasma. KDE shortcuts cannot be set
     # declaratively from Home Manager, so they must be configured manually:
     #   System Settings > Shortcuts > Custom Shortcuts (or per-component).
@@ -217,4 +215,4 @@ let
     };
   };
 in
-  plasmaConfig
+plasmaConfig

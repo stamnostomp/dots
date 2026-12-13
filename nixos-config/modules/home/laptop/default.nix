@@ -12,6 +12,6 @@
     ./network.nix
     ./dock.nix
     ./conferencing.nix
-    ./hyprland-standalone.nix  # Use standalone Hyprland config instead of desktop one
+    ./hyprland-standalone.nix # Use standalone Hyprland config instead of desktop one
   ];
 }

@@ -1,5 +1,10 @@
 # nixos-config/modules/home/laptop/function-keys.nix
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Add function key support for ThinkPad to Hyprland
@@ -31,13 +36,43 @@
           (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-")'')
         ];
       }
-      { _args = [ "XF86Display" (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("wdisplays")'') ]; } # F7 - Display settings
-      { _args = [ "XF86WLAN" (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("nmcli radio wifi toggle")'') ]; } # F8 - Wireless toggle
-      { _args = [ "XF86NotificationCenter" (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("dunstctl history-pop")'') ]; } # F9 - Notifications
-      { _args = [ "XF86WebCam" (lib.generators.mkLuaInline ''hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]])'') ]; } # F10 - Screenshot (area)
+      {
+        _args = [
+          "XF86Display"
+          (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("wdisplays")'')
+        ];
+      } # F7 - Display settings
+      {
+        _args = [
+          "XF86WLAN"
+          (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("nmcli radio wifi toggle")'')
+        ];
+      } # F8 - Wireless toggle
+      {
+        _args = [
+          "XF86NotificationCenter"
+          (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("dunstctl history-pop")'')
+        ];
+      } # F9 - Notifications
+      {
+        _args = [
+          "XF86WebCam"
+          (lib.generators.mkLuaInline ''hl.dsp.exec_cmd([[grim -g "$(slurp)" - | wl-copy]])'')
+        ];
+      } # F10 - Screenshot (area)
       # F10 + Shift - Save screenshot (was missing the comma between mods and key in hyprlang, fixed here)
-      { _args = [ "SHIFT + Print" (lib.generators.mkLuaInline ''hl.dsp.exec_cmd([[grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +'%Y-%m-%d-%H%M%S').png]])'') ]; }
-      { _args = [ "XF86Tools" (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("alacritty -e htop")'') ]; } # F12 - System monitor
+      {
+        _args = [
+          "SHIFT + Print"
+          (lib.generators.mkLuaInline ''hl.dsp.exec_cmd([[grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +'%Y-%m-%d-%H%M%S').png]])'')
+        ];
+      }
+      {
+        _args = [
+          "XF86Tools"
+          (lib.generators.mkLuaInline ''hl.dsp.exec_cmd("alacritty -e htop")'')
+        ];
+      } # F12 - System monitor
 
       # Improved volume controls with notification
       # (previously a separate extraConfig block; merged here, same binds)
@@ -82,9 +117,9 @@
 
   # Install utilities for function keys
   home.packages = with pkgs; [
-    wdisplays    # Display settings
-    grim         # Screenshot utility
-    slurp        # Area selection
+    wdisplays # Display settings
+    grim # Screenshot utility
+    slurp # Area selection
     wl-clipboard # Clipboard manager
   ];
 }

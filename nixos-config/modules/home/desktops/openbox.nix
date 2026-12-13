@@ -465,4 +465,4 @@ let
   };
 
 in
-  openboxConfig
+openboxConfig

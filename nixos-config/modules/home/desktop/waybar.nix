@@ -11,7 +11,8 @@ let
   colorsDef = import ../../../modules/theme-colors.nix;
   colors = colorsDef.colors;
   # hex color + alpha -> rgba() CSS color
-  hexA = hex: a:
+  hexA =
+    hex: a:
     let
       r = builtins.substring 1 2 hex;
       g = builtins.substring 3 2 hex;
@@ -34,7 +35,8 @@ let
         "e" = 14;
         "f" = 15;
       };
-      toDec = h:
+      toDec =
+        h:
         hexValue.${builtins.substring 0 1 (lib.toLower h)} * 16
         + hexValue.${builtins.substring 1 1 (lib.toLower h)};
     in

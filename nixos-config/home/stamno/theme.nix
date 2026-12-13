@@ -425,10 +425,11 @@ in
       # builtins.replaceStrings (unlike pkgs.replaceVars) does not error when a
       # placeholder is absent from a given file, so one shared var set works
       # for all theme files.
-      subst = f: builtins.replaceStrings
-        (map (k: "@${k}@") (builtins.attrNames vars))
-        (map (k: vars.${k}) (builtins.attrNames vars))
-        (builtins.readFile (./theme/steam + "/${f}"));
+      subst =
+        f:
+        builtins.replaceStrings (map (k: "@${k}@") (builtins.attrNames vars)) (map (k: vars.${k}) (
+          builtins.attrNames vars
+        )) (builtins.readFile (./theme/steam + "/${f}"));
       mkEntries =
         prefix:
         lib.listToAttrs (

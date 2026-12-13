@@ -23,25 +23,34 @@ in
     ../../modules/home/browser/firefox.nix
     ../../modules/home/editors/doom-emacs.nix
     ../../modules/home/cad/kicad.nix
-  ] ++ (if isLaptop then [
-    # Laptop-specific modules and shared notifications/audio
-    ../../modules/home/laptop
-    ../../modules/home/desktop/dunst.nix
-    ../../modules/home/desktop/audio.nix
-  ] else if desktopEnvironment == "hyprland" then [
-    # Includes Hyprland, Waybar, notifications, and audio
-    ../../modules/home/desktop  # hyprland + waybar + dunst + audio
-  ] else [
-    # Non-Hyprland sessions: Plasma uses its native notification server,
-    # so the shared dunst daemon is only appended for Openbox/dwm below.
-    ../../modules/home/desktop/audio.nix
-    ../../modules/home/desktops/${desktopEnvironment}.nix
-  ])
+  ]
+  ++ (
+    if isLaptop then
+      [
+        # Laptop-specific modules and shared notifications/audio
+        ../../modules/home/laptop
+        ../../modules/home/desktop/dunst.nix
+        ../../modules/home/desktop/audio.nix
+      ]
+    else if desktopEnvironment == "hyprland" then
+      [
+        # Includes Hyprland, Waybar, notifications, and audio
+        ../../modules/home/desktop # hyprland + waybar + dunst + audio
+      ]
+    else
+      [
+        # Non-Hyprland sessions: Plasma uses its native notification server,
+        # so the shared dunst daemon is only appended for Openbox/dwm below.
+        ../../modules/home/desktop/audio.nix
+        ../../modules/home/desktops/${desktopEnvironment}.nix
+      ]
+  )
   # Shared dunst only for the lightweight X11 sessions; Plasma uses its
   # native notification daemon and Hyprland imports its own dunst config.
-  ++ lib.optional (builtins.elem desktopEnvironment [ "openbox" "dwm" ])
-    ../../modules/home/desktop/dunst.nix;
-
+  ++ lib.optional (builtins.elem desktopEnvironment [
+    "openbox"
+    "dwm"
+  ]) ../../modules/home/desktop/dunst.nix;
 
   # Home Manager basics
   home.username = "stamno";

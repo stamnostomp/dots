@@ -1,12 +1,17 @@
 # nixos-config/modules/home/laptop/network.nix
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Wi-Fi management GUI
   home.packages = with pkgs; [
-    networkmanagerapplet  # Network system tray
-#    nm-tray              # Lightweight network tray
-    wpa_supplicant_gui   # WPA configuration tool
+    networkmanagerapplet # Network system tray
+    #    nm-tray              # Lightweight network tray
+    wpa_supplicant_gui # WPA configuration tool
   ];
 
   # Add a script to toggle airplane mode

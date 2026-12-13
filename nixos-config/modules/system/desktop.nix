@@ -91,7 +91,6 @@ in
   # Enable GNOME Keyring
   services.gnome.gnome-keyring.enable = true;
 
-
   # KDE Connect is disabled by default in modules/system/kdeconnect.nix; the
   # hyprland-remote-portal for Wayland remote input lives in
   # modules/system/desktops/hyprland.nix.

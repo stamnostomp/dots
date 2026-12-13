@@ -1,5 +1,10 @@
 # modules/home/terminal/alacritty.nix
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Import colors from the theme module

@@ -1,5 +1,10 @@
 # nixos-config/modules/home/laptop/dock.nix
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Create a dock detection and handling script

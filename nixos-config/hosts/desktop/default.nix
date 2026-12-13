@@ -24,9 +24,24 @@
 
   # Real-time scheduling permissions for audio group (SuperCollider, JACK, etc.)
   security.pam.loginLimits = [
-    { domain = "@audio"; item = "rtprio";  type = "-"; value = "99"; }
-    { domain = "@audio"; item = "memlock"; type = "-"; value = "unlimited"; }
-    { domain = "@audio"; item = "nice";    type = "-"; value = "-20"; }
+    {
+      domain = "@audio";
+      item = "rtprio";
+      type = "-";
+      value = "99";
+    }
+    {
+      domain = "@audio";
+      item = "memlock";
+      type = "-";
+      value = "unlimited";
+    }
+    {
+      domain = "@audio";
+      item = "nice";
+      type = "-";
+      value = "-20";
+    }
   ];
 
   # IMPORTANT: Disable power-profiles-daemon if it conflicts with other power management

@@ -1,13 +1,18 @@
 # nixos-config/modules/home/laptop/conferencing.nix
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Add conferencing tools
   home.packages = with pkgs; [
-    pamixer            # CLI audio mixer
-    crosspipe          # Pipewire patchbay
-    easyeffects        # Audio processing
-    v4l-utils          # Webcam utilities
+    pamixer # CLI audio mixer
+    crosspipe # Pipewire patchbay
+    easyeffects # Audio processing
+    v4l-utils # Webcam utilities
   ];
 
   # Add microphone key bindings

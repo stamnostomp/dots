@@ -108,11 +108,15 @@
       };
 
       # Shared host configuration with an explicitly selected desktop session.
-      mkSystem = hostname: desktopEnvironment:
+      mkSystem =
+        hostname: desktopEnvironment:
         let
           hostModules =
             (if hostname == "laptop" then [ nixos-hardware.nixosModules.lenovo-thinkpad-t480 ] else [ ])
-            ++ [ ./hosts/${hostname}/hardware.nix ./hosts/${hostname} ];
+            ++ [
+              ./hosts/${hostname}/hardware.nix
+              ./hosts/${hostname}
+            ];
           desktopModule = ./modules/system/desktops/${desktopEnvironment}.nix;
         in
         nixpkgs.lib.nixosSystem {
@@ -145,6 +149,8 @@
         };
     in
     {
+      formatter.${system} = pkgs.nixfmt;
+
       nixosConfigurations = {
         desktop-hyprland = mkSystem "desktop" "hyprland";
         desktop-plasma = mkSystem "desktop" "plasma";
