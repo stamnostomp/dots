@@ -57,31 +57,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Mistral Vibe (CLI coding agent) — our fork (features ported from
-    # opencode/pi/hermes). Packaged with uv2nix; we do NOT make its nixpkgs
-    # follow ours, so it builds against the nixpkgs rev its own flake.lock
-    mistral-vibe.url = "github:stamnostomp/mistral-vibe";
-    # was tested with. Re-point at mistralai/mistral-vibe to track upstream.
-
-    # NOTE (2026-12-12): Hermes Agent temporarily NOT installed in any
-    # config - its hermes-webapp Vite build OOM-kills (exit 137) even on
-    # the 192.168.1.200 remote builder, failing every config build.
-    # Input kept (unused) for easy re-add: restore the home.packages
-    # entry in home/stamno/programs.nix once the builder memory issue
-    # is fixed. See git history for the removed lines.
-    # Hermes Agent (NousResearch). Packaged upstream with uv2nix; like
-    # mistral-vibe we do NOT make its nixpkgs follow ours, so it builds
-    # against the nixpkgs rev its own flake.lock was tested with.
-    hermes-agent.url = "github:NousResearch/hermes-agent";
-
-    # Millennium (Steam client mod loader, official NixOS packaging).
-    # Provides pkgs.millennium-steam: the regular Steam package wrapped with
-    # the Millennium loader libs. Its own flake.lock pins the source rev and
-    # the bun rev used for its fixed-output deps, so we deliberately do NOT
-    # make its nixpkgs follow ours.
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    };
   };
 
   outputs =
@@ -95,7 +70,6 @@
       zen-browser,
       deadlock-mod-manager,
       hyprland-remote-portal,
-      millennium,
       ...
     }@inputs:
     let
@@ -103,10 +77,6 @@
       overlays = [
         # Use the new NUR overlay syntax
         nur.overlays.default
-
-        # TEMP: disable Millennium overlay for build workaround.
-        # Millennium: provides pkgs.millennium and pkgs.millennium-steam
-        # millennium.overlays.default
 
         # Pulsar mouse tool (provides pkgs.pulsar-mouse-linux)
         pulsar-mouse-linux.overlays.default
