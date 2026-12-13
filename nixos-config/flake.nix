@@ -57,6 +57,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # NOTE (2026-12-12): Hermes Agent temporarily NOT installed in any
+    # config - its hermes-webapp Vite build OOM-kills (exit 137) even on
+    # the 192.168.1.200 remote builder, failing every config build.
+    # Input kept (unused) for easy re-add: restore the home.packages
+    # entry in home/stamno/programs.nix once the builder memory issue
+    # is fixed. See git history for the removed lines.
+    # Hermes Agent (NousResearch). Packaged upstream with uv2nix; like
+    # mistral-vibe we do NOT make its nixpkgs follow ours, so it builds
+    # against the nixpkgs rev its own flake.lock was tested with.
+    hermes-agent.url = "github:NousResearch/hermes-agent";
+
   };
 
   outputs =
