@@ -1,11 +1,14 @@
 # Desktop Modules Validation Report
 
 > [!WARNING]
-> **Status as of 2026-12-10: validation rerun IN PROGRESS. Builds are NOT
-> claimed to pass yet.** All 5 configurations evaluated successfully
-> historically, but the 4 desktop builds previously failed (see below).
-> The portable store has since been repaired and a sequential
-> eval+build rerun is in progress; update this report only from its logs.
+> **Status as of 2026-12-13: validation rerun COMPLETE — eval 5/5 PASS,
+> builds 5/5 PASS.** All 5 configurations evaluated successfully
+> (drvPath evals, exit 0) and built (`--no-link --print-out-paths`,
+> exit 0 each; see Per-Config Results). Direct
+> `config.system.build.toplevel` evals and concurrent `nix flake check`
+> OOM-kill (exit 137) under this sandbox's 4 GiB cgroup memory cap; the
+> leaner `.drvPath` eval avoids generating the full toplevel string
+> and succeeds.
 
 ## Overview
 
@@ -43,11 +46,11 @@ Historical eval evidence: `/tmp/final-eval-*-final.log`.
 
 | Configuration | Eval | Build |
 |---|---|---|
-| `desktop-hyprland` | ✅ PASS (historical, `/tmp/final-eval-*-final.log`) | ❌ Previously FAILED — see failure history; rerun in progress, not yet claimed |
-| `desktop-plasma` | ✅ PASS (historical) | ❌ Previously FAILED (common cascade); rerun in progress |
-| `desktop-openbox` | ✅ PASS (historical) | ❌ Previously FAILED (common cascade); rerun in progress |
-| `desktop-dwm` | ✅ PASS (historical) | ❌ Previously FAILED (common cascade); rerun in progress |
-| `laptop` | ✅ PASS (historical) | ⏳ Pending rerun; no build pass claimed |
+| `desktop-hyprland` | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-hyprland.drv.log`, drvPath `a3xmq10c…`); earlier historical PASS | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-hyprland.build.log`, exit 0, out `/nix/store/3nk2j0s6…-nixos-system-desktop-…`) |
+| `desktop-plasma` | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-plasma.drv.log`, drvPath `h4i60d9d…`) | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-plasma.build.log`, exit 0, out `/nix/store/mrwyvk6z…-nixos-system-desktop-…`) |
+| `desktop-openbox` | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-openbox.drv.log`, drvPath `x1r6s8kc…`) | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-openbox.build.log`, exit 0, out `/nix/store/w3c5g6cc…-nixos-system-desktop-…`) |
+| `desktop-dwm` | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-dwm.drv.log`, drvPath `xgvjy2kg…`) | ✅ PASS 2026-12-13 (`/tmp/final12-desktop-dwm.build.log`, exit 0, out `/nix/store/amix925k…-nixos-system-desktop-…`) |
+| `laptop` | ✅ PASS 2026-12-13 (`/tmp/final12-laptop.drv.log`, drvPath `367ma8v9…`) | ✅ PASS 2026-12-13 (`/tmp/final12-laptop.build.log`, exit 0, out `/nix/store/jfff8hm8…-nixos-system-laptop-…`) |
 
 ### Previous build failures (two distinct causes)
 
@@ -106,20 +109,26 @@ removed.
 - [x] Home Manager attributes only in `modules/home/desktops/` (no `services.*`)
 - [x] theme-colors.nix monochrome palette
 - [x] default.nix `desktopEnvironment` parameter + conditional imports
-- [x] All 5 configurations eval PASS (historical `/tmp/final-eval-*-final.log`)
+- [x] All 5 configurations eval PASS (2026-12-13 drvPath evals in
+      `/tmp/final12-<a>.drv.log`, all exit 0; supersedes historical
+      `/tmp/final-eval-*-final.log`)
+- [x] Laptop build PASS (2026-12-13, `/tmp/final12-laptop.build.log`)
 - [x] dwm.nix has no tabs
 - [x] flake.nix and modules/system/** edits documented (corrected scope)
-- [ ] Desktop builds PASS — previous attempts failed (cascade/timeout
-      above); sequential rerun in progress as of 2026-12-10, results
-      pending in `/tmp/validate-<a>.build.log`
+- [x] Desktop builds PASS (2026-12-13 sequential rerun, exit 0 each,
+      `/tmp/final12-<a>.build.log`; previous cascade was the phantom
+      store path, repaired before the rerun)
 
 ## Summary
 
 Three new Home Manager desktop modules plus NixOS-side desktop modules
 and flake wiring were implemented. The monochrome palette, conditional
-imports, and no-`services.*` properties hold. Evaluation passed for all
-5 configurations historically; builds previously failed for the reasons
-above and are **not** claimed passing until the in-progress rerun
-completes. Select a DE via `desktopEnvironment` when importing
+imports, and no-`services.*` properties hold. As of 2026-12-13, all 5
+configurations eval PASS (drvPath evals, exit 0) and build PASS
+(laptop `/tmp/final12-laptop.build.log`; desktops
+`/tmp/final12-<a>.build.log`, exit 0 each). The earlier desktop build
+failures had two distinct causes recorded above (phantom store path,
+since repaired; and a Hyprland timeout) — both superseded by the
+2026-12-13 rerun. Select a DE via `desktopEnvironment` when importing
 `home/stamno/default.nix`, or build a `nixosConfigurations.<a>` output
 via the wrapper commands above.

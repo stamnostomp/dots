@@ -70,6 +70,29 @@ nixos-config/
 - **Performance**: Native Doom compilation, hardware-accelerated Wayland
 - **Shell**: Fish with emacs vterm integration + custom nix-shell prompts
 
+## Doom Emacs bootstrap
+
+The Doom Emacs config itself lives in a separate repo. On a fresh machine:
+
+```bash
+git clone https://github.com/stamnostomp/doom-d ~/Gits/doom-d
+```
+
+then rebuild with home-manager as usual. The activation script in
+`nixos-config/modules/home/editors/doom-emacs.nix` handles the rest on
+first activation:
+
+1. Clones doomemacs to `~/.emacs.d` if it is missing.
+2. Symlinks `~/.doom.d` → `~/Gits/doom-d` (the `configPath` option in
+   `nixos-config/home/stamno/default.nix`).
+3. Runs an initial `doom sync` with `DOOMDIR=~/.doom.d` and
+   `DOOMLOCALDIR=~/.doom-local` if `~/.doom-local/init.el` does not
+   exist yet.
+
+Because `~/.doom.d` is a symlink into the cloned repo, updating the
+Doom config is just a normal `git pull` in `~/Gits/doom-d` — no rebuild
+needed.
+
 ## Key Bindings
 - `SUPER + Return`: Terminal
 - `SUPER + Space`: App Launcher
