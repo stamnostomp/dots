@@ -42,7 +42,9 @@ in
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true; # pipewire module adds jack-libs wrapper + LD_LIBRARY_PATH itself; no explicit pipewire.jack package needed
+    # No global services.pipewire.jack.enable: deprecated (global
+    # LD_LIBRARY_PATH impurity). SuperCollider uses scoped pipewire.jack
+    # (pw-jack libs) in modules/home/editors/doom-emacs.nix instead.
   };
 
   # Enable OpenGL
