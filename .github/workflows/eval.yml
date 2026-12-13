@@ -1,0 +1,14 @@
+name: eval-checks
+on: [push, pull_request]
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DeterminateSystems/nix-installer-action@v16
+      - name: Flake checks (eval-only drvPath checks for all 5 configs)
+        working-directory: nixos-config
+        # Full builds are intentionally skipped: no binary cache exists for
+        # this flake and the LAN builder is unreachable from GitHub runners.
+        # Evaluation + drvPath derivation still catches config breakage.
+        run: nix flake check --no-build

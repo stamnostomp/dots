@@ -151,6 +151,23 @@
     {
       formatter.${system} = pkgs.nixfmt;
 
+      checks.${system} =
+        let
+          evalCheck = name: cfg:
+            pkgs.runCommand "${name}-eval-check" { } ''
+              echo "${name}: checking evaluation..."
+              test -n "${cfg.config.system.build.toplevel.drvPath}"
+              touch $out
+            '';
+        in
+        {
+          eval-desktop-hyprland = evalCheck "desktop-hyprland" self.nixosConfigurations.desktop-hyprland;
+          eval-desktop-plasma = evalCheck "desktop-plasma" self.nixosConfigurations.desktop-plasma;
+          eval-desktop-openbox = evalCheck "desktop-openbox" self.nixosConfigurations.desktop-openbox;
+          eval-desktop-dwm = evalCheck "desktop-dwm" self.nixosConfigurations.desktop-dwm;
+          eval-laptop = evalCheck "laptop" self.nixosConfigurations.laptop;
+        };
+
       nixosConfigurations = {
         desktop-hyprland = mkSystem "desktop" "hyprland";
         desktop-plasma = mkSystem "desktop" "plasma";
