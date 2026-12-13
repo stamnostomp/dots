@@ -8,7 +8,7 @@
 
 let
   # Import colors from the theme module
-  inherit (import ../../../home/stamno/theme/colors.nix) colors;
+  inherit (import ../../../modules/theme-colors.nix) colors;
 in
 {
   # Install tide using nixpkgs fishPlugins but don't use its prompt functions

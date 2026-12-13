@@ -10,8 +10,6 @@
 }:
 
 let
-  # Import color scheme directly
-  colorsDef = import ./theme/colors.nix;
   isLaptop = hostname == "laptop";
 in
 {
