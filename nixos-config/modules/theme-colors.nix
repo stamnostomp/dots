@@ -14,33 +14,33 @@
   fontSize = "13px";
 
   colors = {
-    background = "#141b1e";
-    surface = "#232a2d";
-    raised = "#2d3437";
-    border = "#3b4448";
-    foreground = "#dadada";
-    muted = "#9aa3a5";
-    focus = "#67b0e8";
-    cursor = "#dadada";
-    black = "#232a2d";
-    # Monochrome palette - red/yellow only for errors/warnings
-    red = "#e57474";
-    green = "#8ccf7e";
-    yellow = "#e5c76b";
-    blue = "#67b0e8";
-    magenta = "#9aa3a5";
-    cyan = "#9aa3a5";
-    white = "#dadada";
-    brightBlack = "#2d3437";
-    brightRed = "#e57474";
-    brightGreen = "#8ccf7e";
-    brightYellow = "#e5c76b";
-    brightBlue = "#67b0e8";
-    brightMagenta = "#9aa3a5";
-    brightCyan = "#9aa3a5";
-    brightWhite = "#dadada";
+    background = "#222222";
+    surface = "#1c1c1c"; # -- derived
+    raised = "#2d2d2d"; # -- derived
+    border = "#404c4c"; # -- derived
+    foreground = "#c2c2b0";
+    muted = "#686858"; # -- derived
+    focus = "#90b0d1"; # -- derived
+    cursor = "#c2c2b0";
+    black = "#111111";
+    # Sourcerer ANSI palette (xero/sourcerer sourcerer.Xresources)
+    red = "#aa4450";
+    green = "#719611";
+    yellow = "#ff9800";
+    blue = "#6688aa";
+    magenta = "#8f6f8f";
+    cyan = "#528b8b";
+    white = "#d3d3d3";
+    brightBlack = "#181818";
+    brightRed = "#ff6a6a";
+    brightGreen = "#b1d631";
+    brightYellow = "#87875f";
+    brightBlue = "#90b0d1";
+    brightMagenta = "#8181a6";
+    brightCyan = "#87ceeb";
+    brightWhite = "#c1cdc1";
 
-    # New light background for waybar
-    waybarbg = "#232a2d";
+    # Waybar background matches the Sourcerer background
+    waybarbg = "#222222"; # -- derived
   };
 }

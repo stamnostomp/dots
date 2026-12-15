@@ -22,7 +22,7 @@ in
       window_padding_width = "10";
       background_opacity = "0.95";
 
-      # Everblush Colors
+      # Sourcerer Colors
       foreground = colors.foreground;
       background = colors.background;
       cursor = colors.cursor;

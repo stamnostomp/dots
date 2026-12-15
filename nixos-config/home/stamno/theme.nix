@@ -11,10 +11,10 @@ let
   # Central theme definitions (colors, cursor name/size, font stack)
   themeDef = import ../../modules/theme-colors.nix;
 
-  # Theme configuration. The Everblush GTK theme package (pkgs/everblush-gtk)
-  # was removed together with its flake input; the monochrome palette from
-  # modules/theme-colors.nix is used directly (see colors below). GTK apps get
-  # the system/Breeze dark theme unless a host overrides it.
+  # Theme configuration. The old GTK theme package was removed together with
+  # its flake input; the Sourcerer palette from modules/theme-colors.nix is
+  # used directly (see colors below). GTK apps get the system/Breeze dark theme
+  # unless a host overrides it.
   theme = {
     name = "Breeze-Dark";
     package = pkgs.kdePackages.breeze;
@@ -98,8 +98,8 @@ let
     GTK4_CSS="$HOME/.config/gtk-4.0/gtk.css"
     GTK3_FLATPAK="$HOME/.config/gtk-3.0/flatpak-overrides/gtk.css"
     GTK4_FLATPAK="$HOME/.config/gtk-4.0/flatpak-overrides/gtk.css"
-    STEAM_CSS="$HOME/.local/share/Steam/skins/Everblush/resource/styles.css"
-    STEAM_LAYOUT="$HOME/.local/share/Steam/skins/Everblush/resource/layout.css"
+    STEAM_CSS="$HOME/.local/share/Steam/skins/Sourcerer/resource/styles.css"
+    STEAM_LAYOUT="$HOME/.local/share/Steam/skins/Sourcerer/resource/layout.css"
 
     # Function to reset a CSS file
     reset_css() {
@@ -121,7 +121,7 @@ let
     echo "All custom GTK fixes have been cleaned up. You should log out and back in for the changes to take effect."
   '';
 
-  # Create a script to set Papirus folder color to match Everblush cyan
+  # Create a script to set Papirus folder color to match Sourcerer cyan
   papirusFolderColor = pkgs.writeScriptBin "set-papirus-folder-color" ''
     #!/usr/bin/env bash
 
@@ -131,7 +131,7 @@ let
       ${pkgs.papirus-folders}/bin/papirus-folders -h &> /dev/null
     fi
 
-    # Set the folder color to cyan (matching Everblush cyan)
+    # Set the folder color to cyan (matching Sourcerer cyan)
     ${pkgs.papirus-folders}/bin/papirus-folders -C cyan --theme Papirus-Dark
 
     echo "Papirus folder color set to cyan for Papirus-Dark theme"
@@ -203,7 +203,7 @@ in
   };
 
   # Qt apps: use Qt's native GTK3 platform theme plugin so Qt follows the
-  # Everblush GTK theme (colors, fonts, dark preference, GTK file dialogs).
+  # system GTK theme (colors, fonts, dark preference, GTK file dialogs).
   # This also exports QT_QPA_PLATFORMTHEME=gtk3 into the systemd user session.
   qt = {
     enable = true;
@@ -294,9 +294,9 @@ in
       env = XCURSOR_THEME,${theme.cursor.name}
     '';
 
-    # Everblush for Alacritty
-    "alacritty/everblush.toml".text = ''
-      # Everblush theme for Alacritty
+    # Sourcerer for Alacritty
+    "alacritty/sourcerer.toml".text = ''
+      # Sourcerer theme for Alacritty
 
       [colors.primary]
       background = "${theme.colors.background}"
@@ -327,14 +327,14 @@ in
       white = "${theme.colors.brightWhite}"
     '';
 
-    # Set Alacritty to use the Everblush theme by default
+    # Set Alacritty to use the Sourcerer theme by default
     "alacritty/alacritty.toml".text = ''
-      import = ["~/.config/alacritty/everblush.toml"]
+      import = ["~/.config/alacritty/sourcerer.toml"]
     '';
 
     # Kitty themes
-    "kitty/everblush.conf".text = ''
-      # Everblush theme for Kitty
+    "kitty/sourcerer.conf".text = ''
+      # Sourcerer theme for Kitty
       foreground              ${theme.colors.foreground}
       background              ${theme.colors.background}
       selection_foreground    ${theme.colors.background}
@@ -389,14 +389,14 @@ in
 
     # Make kitty use the theme by default
     "kitty/kitty.conf".text = ''
-      include ~/.config/kitty/everblush.conf
+      include ~/.config/kitty/sourcerer.conf
     '';
   };
 
   # Steam client skin (loaded by the Millennium mod loader, see
   # programs.steam.package in modules/system/desktop.nix). The CSS files in
   # ./theme/steam use @placeholders@ that are substituted here from the
-  # central Everblush palette, so the Steam skin always tracks theme.colors.
+  # central Sourcerer palette, so the Steam skin always tracks theme.colors.
   home.file =
     let
       c = theme.colors;
@@ -434,7 +434,7 @@ in
         prefix:
         lib.listToAttrs (
           map (f: {
-            name = "${prefix}/Everblush/${f}";
+            name = "${prefix}/Sourcerer/${f}";
             value.text = subst f;
           }) themeFiles
         );
@@ -448,26 +448,26 @@ in
   # Update Hyprland configuration with the theme colors (Lua form, appended
   # after settings like the previous hyprlang block was).
   wayland.windowManager.hyprland.extraConfig = ''
-    -- Everblush Theme Colors
+    -- Sourcerer Theme Colors (from modules/theme-colors.nix)
     hl.config({
       general = {
         col = {
-          active_border = "rgb(6cbfbf)",
-          inactive_border = "rgb(b3b9b8)",
+          active_border = "rgb(${builtins.substring 1 6 theme.colors.focus})",
+          inactive_border = "rgb(${builtins.substring 1 6 theme.colors.muted})",
         },
       },
       group = {
         col = {
-          border_active = "rgb(6cbfbf)",
-          border_inactive = "rgb(b3b9b8)",
-          border_locked_active = "rgb(c47fd5)",
-          border_locked_inactive = "rgb(2d3437)",
+          border_active = "rgb(${builtins.substring 1 6 theme.colors.focus})",
+          border_inactive = "rgb(${builtins.substring 1 6 theme.colors.muted})",
+          border_locked_active = "rgb(${builtins.substring 1 6 theme.colors.magenta})",
+          border_locked_inactive = "rgb(${builtins.substring 1 6 theme.colors.raised})",
         },
       },
     })
   '';
 
-  # Generate wallpaper with the Everblush colors - FIXED version without text annotation
+  # Generate wallpaper with the Sourcerer colors - FIXED version without text annotation
   # ${pkgs.imagemagick}/bin/magick -size 1920x1080 gradient:${theme.colors.background}-${theme.colors.black} ~/.config/hypr/wallpaper.png
   home.activation.generateWallpaper = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     mkdir -p ~/.config/hypr

@@ -25,7 +25,7 @@
 2. **`modules/system/**`** - Was edited (earlier "no edits" claim was
    false), incl. the system desktop modules above.
 3. **`modules/theme-colors.nix`** - Monochrome palette:
-   `magenta`/`cyan`/`brightMagenta`/`brightCyan` = `#9aa3a5`.
+   `magenta` = `#8f6f8f`, `cyan` = `#528b8b`, `brightMagenta` = `#8181a6`, `brightCyan` = `#87ceeb`.
 4. **`home/stamno/default.nix`** - `desktopEnvironment` parameter
    (default `"hyprland"`) + conditional import
    `../../modules/home/desktops/${desktopEnvironment}.nix`.
@@ -49,14 +49,14 @@
 - **Keybindings:** KDE defaults (not customized)
 
 ### Openbox
-- **Theme:** Everblush (GTK)
-- **Colors:** Monochrome (#9aa3a5 for accent colors)
+- **Theme:** Sourcerer (Breeze-Dark GTK fallback)
+- **Colors:** Sourcerer palette (accent cyan #528b8b)
 - **Keybindings:** Super+Return → Terminal; Super+d → dmenu;
   Super+Shift+q → Close; Super+Arrow → Move; Super+1-9 → Desktops
 
 ### dwm
-- **Theme:** Everblush (GTK)
-- **Colors:** Monochrome (#9aa3a5 for magenta/cyan)
+- **Theme:** Sourcerer (Breeze-Dark GTK fallback)
+- **Colors:** Sourcerer palette (magenta #8f6f8f, cyan #528b8b)
 - **Keybindings:** Super+Return → Terminal; Super+d → dmenu;
   Super+Shift+q → Close; Super+h/j/k/l → Focus/move; Super+1-9 → Desktops
 

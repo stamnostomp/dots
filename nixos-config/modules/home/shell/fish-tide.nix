@@ -35,7 +35,7 @@ in
         set -g CMD_DURATION 0
       end
 
-      # Apply Everblush theme colors
+      # Apply Sourcerer theme colors
       set -g tide_pwd_color_anchors "${colors.brightBlue}"
       set -g tide_pwd_color_dirs "${colors.brightCyan}"
       set -g tide_pwd_color_truncated_dirs "${colors.blue}"

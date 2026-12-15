@@ -1,4 +1,4 @@
-# [Hyprland] Everblush
+# [Hyprland] Sourcerer
 
 
 ## Details
@@ -6,11 +6,11 @@
 - **WM**: Hyprland
 - **Terminal**: Alacritty / Kitty
 - **Shell**: Fish + Bash (with Tidal prompt)
-- **Editor**: Doom Emacs (`doom-everblush-theme`)
+- **Editor**: Doom Emacs (`doom-sourcerer-theme`)
 - **Bar**: Waybar
 - **Launcher**: Wofi
 - **File Manager**: PCManFM / Dolphin / Thunar
-- **GTK Theme**: [Everblush GTK](https://github.com/Everblush/gtk)
+- **GTK Theme**: Sourcerer palette with Breeze-Dark GTK fallback
 - **Icons**: Papirus-Dark
 - **Cursor**: macOS-BigSur
 - **Font**: Dina (pixelsize=12, no antialiasing)
@@ -24,7 +24,7 @@
 ## Features
 - Declarative NixOS configuration with flakes
 - Modular home-manager setup
-- Custom Everblush color scheme across all applications
+- Custom Sourcerer color scheme across all applications
 - Seamless Doom Emacs integration with native compilation
 - Automatic theme consistency across GTK applications
 - Custom waybar configuration with powerline styling
@@ -54,19 +54,19 @@ nixos-config/
 │       ├── programs.nix      # User-specific program configurations
 │       ├── theme.nix         # User-specific theming
 │       └── theme/            # Theme-specific files
-│           └── colors.nix    # Everblush color definitions
+│           └── colors.nix    # Sourcerer color definitions
 ├── hosts/                    # Host-specific configurations
 │   └── desktop/              # Configuration for the "desktop" machine
 │       ├── default.nix       # Main configuration for this host
 │       └── hardware.nix      # Hardware-specific configuration
 └── pkgs/                     # Custom packages
     ├── doom-config/          # Packaged Doom Emacs configuration
-    └── firefox-everblush-theme/ # Firefox Everblush theme
+    └── firefox-sourcerer-theme/ # Firefox Sourcerer theme
 ```
 
 
 ## Highlights
-- **Doom Emacs**: Auto-configured with custom `doom-everblush-theme` and syncs from my [personal repo](https://github.com/stamnostomp/doom-d)
+- **Doom Emacs**: Auto-configured with custom `doom-sourcerer-theme` and syncs from my [personal repo](https://github.com/stamnostomp/doom-d)
 - **Performance**: Native Doom compilation, hardware-accelerated Wayland
 - **Shell**: Fish with emacs vterm integration + custom nix-shell prompts
 

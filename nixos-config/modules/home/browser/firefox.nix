@@ -68,129 +68,129 @@ in
 
       # User styles
       userChrome = ''
-        /* Everblush Firefox Theme - userChrome.css */
+        /* Sourcerer Firefox Theme - userChrome.css */
         /* This customizes the Firefox UI elements */
 
         :root {
-          --everblush-bg: ${colors.background};
-          --everblush-fg: ${colors.foreground};
-          --everblush-black: ${colors.black};
-          --everblush-bright-black: ${colors.brightBlack};
-          --everblush-red: ${colors.red};
-          --everblush-green: ${colors.green};
-          --everblush-yellow: ${colors.yellow};
-          --everblush-blue: ${colors.blue};
-          --everblush-magenta: ${colors.magenta};
-          --everblush-cyan: ${colors.cyan};
-          --everblush-white: ${colors.white};
-          --everblush-bright-white: ${colors.brightWhite};
+          --sourcerer-bg: ${colors.background};
+          --sourcerer-fg: ${colors.foreground};
+          --sourcerer-black: ${colors.black};
+          --sourcerer-bright-black: ${colors.brightBlack};
+          --sourcerer-red: ${colors.red};
+          --sourcerer-green: ${colors.green};
+          --sourcerer-yellow: ${colors.yellow};
+          --sourcerer-blue: ${colors.blue};
+          --sourcerer-magenta: ${colors.magenta};
+          --sourcerer-cyan: ${colors.cyan};
+          --sourcerer-white: ${colors.white};
+          --sourcerer-bright-white: ${colors.brightWhite};
 
           /* Firefox UI variables */
-          --toolbar-bgcolor: var(--everblush-black) !important;
+          --toolbar-bgcolor: var(--sourcerer-black) !important;
           --toolbar-bgimage: none !important;
-          --toolbar-color: var(--everblush-fg) !important;
-          --toolbar-non-lwt-bgcolor: var(--everblush-black) !important;
-          --toolbar-non-lwt-textcolor: var(--everblush-fg) !important;
+          --toolbar-color: var(--sourcerer-fg) !important;
+          --toolbar-non-lwt-bgcolor: var(--sourcerer-black) !important;
+          --toolbar-non-lwt-textcolor: var(--sourcerer-fg) !important;
 
-          --tab-selected-bgcolor: var(--everblush-bright-black) !important;
-          --tab-selected-textcolor: var(--everblush-fg) !important;
-          --lwt-tab-text: var(--everblush-fg) !important;
-          --lwt-tab-background: var(--everblush-black) !important;
+          --tab-selected-bgcolor: var(--sourcerer-bright-black) !important;
+          --tab-selected-textcolor: var(--sourcerer-fg) !important;
+          --lwt-tab-text: var(--sourcerer-fg) !important;
+          --lwt-tab-background: var(--sourcerer-black) !important;
 
-          --lwt-toolbar-field-background-color: var(--everblush-bright-black) !important;
-          --lwt-toolbar-field-color: var(--everblush-fg) !important;
-          --lwt-toolbar-field-border-color: var(--everblush-blue) !important;
-          --lwt-toolbar-field-focus-background-color: var(--everblush-bg) !important;
+          --lwt-toolbar-field-background-color: var(--sourcerer-bright-black) !important;
+          --lwt-toolbar-field-color: var(--sourcerer-fg) !important;
+          --lwt-toolbar-field-border-color: var(--sourcerer-blue) !important;
+          --lwt-toolbar-field-focus-background-color: var(--sourcerer-bg) !important;
 
-          --urlbar-popup-url-color: var(--everblush-blue) !important;
-          --autocomplete-popup-background: var(--everblush-black) !important;
-          --autocomplete-popup-color: var(--everblush-fg) !important;
+          --urlbar-popup-url-color: var(--sourcerer-blue) !important;
+          --autocomplete-popup-background: var(--sourcerer-black) !important;
+          --autocomplete-popup-color: var(--sourcerer-fg) !important;
 
-          --lwt-accent-color: var(--everblush-blue) !important;
-          --lwt-sidebar-background-color: var(--everblush-bg) !important;
-          --lwt-sidebar-text-color: var(--everblush-fg) !important;
+          --lwt-accent-color: var(--sourcerer-blue) !important;
+          --lwt-sidebar-background-color: var(--sourcerer-bg) !important;
+          --lwt-sidebar-text-color: var(--sourcerer-fg) !important;
         }
 
         /* Main window background */
         #main-window {
-          background-color: var(--everblush-bg) !important;
-          color: var(--everblush-fg) !important;
+          background-color: var(--sourcerer-bg) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         /* Tabs styling */
         .tab-background[selected="true"] {
-          background-color: var(--everblush-bright-black) !important;
-          border-top: 2px solid var(--everblush-blue) !important;
+          background-color: var(--sourcerer-bright-black) !important;
+          border-top: 2px solid var(--sourcerer-blue) !important;
         }
 
         .tab-content {
-          color: var(--everblush-fg) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected="true"]) {
-          background-color: var(--everblush-bright-black) !important;
+          background-color: var(--sourcerer-bright-black) !important;
           opacity: 0.5 !important;
         }
 
         /* URL bar styling */
         #urlbar-background {
-          background-color: var(--everblush-bright-black) !important;
-          border: 1px solid var(--everblush-blue) !important;
+          background-color: var(--sourcerer-bright-black) !important;
+          border: 1px solid var(--sourcerer-blue) !important;
         }
 
         #urlbar-input-container {
-          color: var(--everblush-fg) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         /* Sidebar styling */
         #sidebar-box {
-          background-color: var(--everblush-black) !important;
-          color: var(--everblush-fg) !important;
+          background-color: var(--sourcerer-black) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         #sidebar-header {
-          background-color: var(--everblush-black) !important;
-          color: var(--everblush-fg) !important;
-          border-bottom: 1px solid var(--everblush-blue) !important;
+          background-color: var(--sourcerer-black) !important;
+          color: var(--sourcerer-fg) !important;
+          border-bottom: 1px solid var(--sourcerer-blue) !important;
         }
 
         /* Bookmarks toolbar */
         #PersonalToolbar {
-          background-color: var(--everblush-black) !important;
-          color: var(--everblush-fg) !important;
+          background-color: var(--sourcerer-black) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         /* Buttons */
         .toolbarbutton-1 {
-          color: var(--everblush-fg) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         .toolbarbutton-1:hover {
-          background-color: var(--everblush-bright-black) !important;
+          background-color: var(--sourcerer-bright-black) !important;
         }
 
         /* Context menus */
         menupopup {
-          --panel-background: var(--everblush-black) !important;
-          --panel-color: var(--everblush-fg) !important;
-          --panel-border-color: var(--everblush-blue) !important;
-          --arrowpanel-background: var(--everblush-black) !important;
-          --arrowpanel-color: var(--everblush-fg) !important;
-          --arrowpanel-border-color: var(--everblush-blue) !important;
+          --panel-background: var(--sourcerer-black) !important;
+          --panel-color: var(--sourcerer-fg) !important;
+          --panel-border-color: var(--sourcerer-blue) !important;
+          --arrowpanel-background: var(--sourcerer-black) !important;
+          --arrowpanel-color: var(--sourcerer-fg) !important;
+          --arrowpanel-border-color: var(--sourcerer-blue) !important;
         }
 
         menuitem, menu {
-          color: var(--everblush-fg) !important;
+          color: var(--sourcerer-fg) !important;
         }
 
         menuitem:hover, menu:hover {
-          background-color: var(--everblush-blue) !important;
-          color: var(--everblush-bg) !important;
+          background-color: var(--sourcerer-blue) !important;
+          color: var(--sourcerer-bg) !important;
         }
       '';
 
       userContent = ''
-        /* Everblush Firefox Theme - userContent.css */
+        /* Sourcerer Firefox Theme - userContent.css */
         /* This customizes the web content like the New Tab page */
 
         @-moz-document url("about:home"), url("about:newtab"), url("about:blank") {
@@ -259,8 +259,8 @@ in
     };
   };
 
-  # Add a script to install the Everblush Firefox theme as a temporary extension
-  home.file.".local/bin/install-firefox-everblush.sh" = {
+  # Add a script to install the Sourcerer Firefox theme as a temporary extension
+  home.file.".local/bin/install-firefox-sourcerer.sh" = {
     executable = true;
     text = ''
       #!/usr/bin/env bash
@@ -272,9 +272,9 @@ in
       cat > "$THEME_DIR/manifest.json" << EOF
       {
         "manifest_version": 2,
-        "name": "Everblush Theme",
+        "name": "Sourcerer Theme",
         "version": "1.0",
-        "description": "A dark and comfortable theme based on the Everblush color scheme",
+        "description": "A dark and comfortable theme based on the Sourcerer color scheme",
         "author": "Stamno",
         "theme": {
           "colors": {
@@ -323,7 +323,7 @@ in
       mkdir -p "$THEME_DIR/icons"
 
       # Open Firefox and install the theme
-      echo "=== Everblush Firefox Theme ==="
+      echo "=== Sourcerer Firefox Theme ==="
       echo "Theme files created at: $THEME_DIR"
       echo ""
       echo "To install the theme:"
