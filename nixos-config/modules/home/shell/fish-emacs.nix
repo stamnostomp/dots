@@ -43,12 +43,15 @@
       end
     end
 
-    # Set up vterm hooks for Fish shell if inside Emacs
-    if test -n "$INSIDE_EMACS"
-      functions -c fish_prompt _old_fish_prompt_with_vterm
-      function fish_prompt
-        _old_fish_prompt_with_vterm
-        vterm_prompt_end
+    # Set up vterm hooks only when vterm (and the prompt to wrap) is present
+    if set -q INSIDE_EMACS; and functions -q vterm_prompt_end; and functions -q fish_prompt
+      # Idempotent: don't wrap the already-wrapped prompt twice
+      if not functions -q _old_fish_prompt_with_vterm
+        functions -c fish_prompt _old_fish_prompt_with_vterm
+        function fish_prompt
+          _old_fish_prompt_with_vterm
+          vterm_prompt_end
+        end
       end
     end
 

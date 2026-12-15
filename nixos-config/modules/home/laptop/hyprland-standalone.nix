@@ -29,7 +29,9 @@ in
     # Lua config (hyprlang is deprecated since Hyprland 0.55).
     # Generates $XDG_CONFIG_HOME/hypr/hyprland.lua.
     configType = "lua";
-    systemd.enable = true;
+    # UWSM owns the graphical session; disable HM systemd integration.
+    systemd.enable = false;
+    portalPackage = null;
     xwayland.enable = true;
 
     # Each settings attribute maps to an hl.<name>(...) call in hyprland.lua.
@@ -114,8 +116,8 @@ in
           gaps_out = 5;
           border_size = 2; # Thinner borders
           col = {
-            active_border = "rgba(6cbfbfee)";
-            inactive_border = "rgba(b3b9b8aa)";
+            active_border = "rgb(6cbfbf)";
+            inactive_border = "rgb(b3b9b8)";
           };
           layout = "dwindle";
           resize_on_border = true;
@@ -180,7 +182,7 @@ in
       # Keybindings: shared common binds + machine-only binds below.
       bind =
         (common.binds {
-          emacsCmd = "${config.home.homeDirectory}/.local/bin/emacs-wrapper";
+          emacsCmd = "${pkgs.emacs-pgtk}/bin/emacsclient -c -a ${pkgs.emacs-pgtk}/bin/emacs";
           browserCmd = "firefox";
           keyboardLayout = "at-translated-set-2-keyboard";
           micMuteCmd = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && ~/.local/bin/mic-notify.sh";

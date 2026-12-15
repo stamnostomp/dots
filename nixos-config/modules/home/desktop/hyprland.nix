@@ -282,18 +282,6 @@ in
         ];
     };
 
-    # Opaque border colors (kept last, matching the previous hyprlang order
-    # where this block overrode the rgba values in settings above).
-    extraConfig = ''
-      hl.config({
-        general = {
-          col = {
-            active_border = "rgb(6cbfbf)",
-            inactive_border = "rgb(b3b9b8)",
-          },
-        },
-      })
-    '';
   };
 
   # Set up configuration files for Hyprland
@@ -312,11 +300,6 @@ in
       splash = false
     '';
 
-    # Additional Hyprland config for cursor
-    "hypr/cursor.conf".text = ''
-      env = XCURSOR_SIZE,${toString cursorTheme.size}
-      env = XCURSOR_THEME,${cursorTheme.name}
-    '';
   };
 
   # Create a direct script to fix cursor on hyprland startup
@@ -347,9 +330,6 @@ in
       # Set cursor with hyprctl
       hyprctl setcursor "${cursorTheme.name}" "${toString cursorTheme.size}"
 
-      # Update Hyprland config
-      echo "env = XCURSOR_SIZE,${toString cursorTheme.size}" > $HOME/.config/hypr/cursor.conf
-      echo "env = XCURSOR_THEME,${cursorTheme.name}" >> $HOME/.config/hypr/cursor.conf
     '';
   };
 

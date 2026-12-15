@@ -32,8 +32,8 @@ in
 
     # Set up environment variables - improved for nix-shell support
     home.sessionVariables = {
-      EDITOR = "emacsclient -c";
-      VISUAL = "emacsclient -c";
+      EDITOR = "${pkgs.emacs-pgtk}/bin/emacsclient -c -a ${pkgs.emacs-pgtk}/bin/emacs";
+      VISUAL = "${pkgs.emacs-pgtk}/bin/emacsclient -c -a ${pkgs.emacs-pgtk}/bin/emacs";
       ALTERNATE_EDITOR = "emacs";
       DOOMDIR = "${config.home.homeDirectory}/.doom.d";
       DOOMLOCALDIR = "${config.home.homeDirectory}/.doom-local";
@@ -159,16 +159,23 @@ in
       doomEmacs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         echo "Starting Doom Emacs setup..."
 
+        # Bind runtime paths once, then reuse them everywhere below.
+        EMACS_DIR="${config.home.homeDirectory}/.emacs.d"
+        DOOM_LINK="${config.home.homeDirectory}/.doom.d"
+        DOOM_LOCAL="${config.home.homeDirectory}/.doom-local"
+        DOOM_BIN="$EMACS_DIR/bin/doom"
+        DOOM_CONFIG="${cfg.configPath}"
+
         # Set up environment
-        export PATH=${pkgs.git}/bin:${pkgs.emacs-pgtk}/bin:${pkgs.nix}/bin:$PATH
-        export DOOMDIR="${config.home.homeDirectory}/.doom.d"
-        export DOOMLOCALDIR="${config.home.homeDirectory}/.doom-local"
+        export PATH="${pkgs.git}/bin:${pkgs.emacs-pgtk}/bin:${pkgs.nix}/bin:$PATH"
+        export DOOMDIR="$DOOM_LINK"
+        export DOOMLOCALDIR="$DOOM_LOCAL"
         export NIX_PATH="nixpkgs=${pkgs.path}"
 
-        # Clone Doom Emacs if needed
-        if [ ! -d "${config.home.homeDirectory}/.emacs.d" ]; then
+        # Clone Doom Emacs if needed (idempotent)
+        if [ ! -d "$EMACS_DIR" ]; then
           echo "Cloning Doom Emacs..."
-          $DRY_RUN_CMD git clone --depth 1 https://github.com/doomemacs/doomemacs ${config.home.homeDirectory}/.emacs.d || {
+          $DRY_RUN_CMD git clone --depth 1 https://github.com/doomemacs/doomemacs "$EMACS_DIR" || {
             echo "Failed to clone Doom Emacs"
             exit 1
           }
@@ -176,27 +183,26 @@ in
           echo "Doom Emacs already cloned"
         fi
 
-        # Create symlink to local doom config if needed
-        if [ -L "${config.home.homeDirectory}/.doom.d" ]; then
-          CURRENT_TARGET=$(readlink "${config.home.homeDirectory}/.doom.d")
-          if [ "$CURRENT_TARGET" != "${cfg.configPath}" ]; then
-            echo "Updating symlink to point to ${cfg.configPath}..."
-            $DRY_RUN_CMD rm ${config.home.homeDirectory}/.doom.d
-            $DRY_RUN_CMD ln -s ${cfg.configPath} ${config.home.homeDirectory}/.doom.d
+        # Create symlink to local doom config if needed (idempotent)
+        if [ -L "$DOOM_LINK" ]; then
+          CURRENT_TARGET=$(readlink "$DOOM_LINK")
+          if [ "$CURRENT_TARGET" != "$DOOM_CONFIG" ]; then
+            echo "Updating symlink to point to $DOOM_CONFIG..."
+            $DRY_RUN_CMD ln -sfn "$DOOM_CONFIG" "$DOOM_LINK"
           else
-            echo "Symlink already points to ${cfg.configPath}"
+            echo "Symlink already points to $DOOM_CONFIG"
           fi
-        elif [ -d "${config.home.homeDirectory}/.doom.d" ]; then
+        elif [ -d "$DOOM_LINK" ]; then
           echo "Warning: ~/.doom.d is a directory, not a symlink"
           echo "Remove it manually and rebuild if you want to use the symlink approach"
         else
-          echo "Creating symlink to ${cfg.configPath}..."
-          $DRY_RUN_CMD ln -s ${cfg.configPath} ${config.home.homeDirectory}/.doom.d
+          echo "Creating symlink to $DOOM_CONFIG..."
+          $DRY_RUN_CMD ln -sfn "$DOOM_CONFIG" "$DOOM_LINK"
         fi
 
         # Ensure Doom binary is executable
-        if [ -f "${config.home.homeDirectory}/.emacs.d/bin/doom" ]; then
-          $DRY_RUN_CMD chmod +x ${config.home.homeDirectory}/.emacs.d/bin/doom
+        if [ -f "$DOOM_BIN" ]; then
+          $DRY_RUN_CMD chmod +x "$DOOM_BIN"
           echo "Made Doom binary executable"
         else
           echo "Warning: Doom binary not found at expected location"
@@ -204,29 +210,23 @@ in
 
         # Run doom sync only on initial setup (when .doom-local doesn't have init.el)
         if [ -z "$DRY_RUN_CMD" ]; then
-          mkdir -p ${config.home.homeDirectory}/.doom-local
+          mkdir -p "$DOOM_LOCAL"
 
-          if [ ! -f "${config.home.homeDirectory}/.doom-local/init.el" ]; then
+          if [ ! -f "$DOOM_LOCAL/init.el" ]; then
             echo "Running initial doom sync..."
 
-            if DOOMDIR="${config.home.homeDirectory}/.doom.d" \
-               DOOMLOCALDIR="${config.home.homeDirectory}/.doom-local" \
-               NIX_PATH="nixpkgs=${pkgs.path}" \
-               ${config.home.homeDirectory}/.emacs.d/bin/doom sync 2>&1; then
+            if "$DOOM_BIN" sync 2>&1; then
               echo "Doom sync completed successfully"
             else
               DOOM_EXIT_CODE=$?
               echo "Warning: Doom sync returned exit code $DOOM_EXIT_CODE"
 
-              if [ -f "${config.home.homeDirectory}/.doom-local/init.el" ]; then
+              if [ -f "$DOOM_LOCAL/init.el" ]; then
                 echo "Doom appears to be properly configured despite exit code"
               else
                 echo "Error: Doom sync failed - init.el not found"
                 echo "Running doom doctor for diagnostics..."
-                DOOMDIR="${config.home.homeDirectory}/.doom.d" \
-                DOOMLOCALDIR="${config.home.homeDirectory}/.doom-local" \
-                NIX_PATH="nixpkgs=${pkgs.path}" \
-                ${config.home.homeDirectory}/.emacs.d/bin/doom doctor || true
+                "$DOOM_BIN" doctor || true
                 echo "Continuing despite doom sync issues..."
               fi
             fi

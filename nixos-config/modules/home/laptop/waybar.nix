@@ -29,22 +29,189 @@ in
           "spacing": 0,
           "margin-top": 0,
           "margin-bottom": 0,
-
-          "modules-left": ["custom/space", "custom/left", "hyprland/workspaces", "custom/right"],
-          "modules-center": ["custom/left", "hyprland/window", "custom/right"],
-          "modules-right": [
-              "custom/left", "cpu", "custom/right", "custom/space",
-              "custom/left", "memory", "custom/right", "custom/space",
-              "custom/left", "disk", "custom/right", "custom/space",
-              "custom/left", "mpris", "custom/right", "custom/space",
-              "custom/left", "pulseaudio", "custom/right", "custom/space",
-              "custom/left", "custom/battery", "custom/right", "custom/space",
-              "custom/left", "network", "custom/right", "custom/space",
-              "custom/left", "hyprland/language", "custom/right", "custom/space",
-              "custom/left", "clock", "custom/right", "custom/space",
-              "tray"
+          "margin-left": 0,
+          "margin-right": 0,
+          "modules-left": [
+              "group/utilities",
+              "group/workspaces",
+              "group/music"
           ],
-
+          "modules-center": [
+              "group/windows"
+          ],
+          "modules-right": [
+              "group/cpuram",
+              "group/system",
+              "group/tray-box"
+          ],
+          "group/utilities": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "custom/gentoo",
+                  "custom/closebracket"
+              ]
+          },
+          "group/workspaces": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "hyprland/workspaces",
+                  "custom/closebracket"
+              ]
+          },
+          "group/music": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "mpris",
+                  "custom/closebracket"
+              ]
+          },
+          "group/windows": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "hyprland/window",
+                  "custom/closebracket"
+              ]
+          },
+          "group/cpuram": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "cpu",
+                  "custom/split",
+                  "memory",
+                  "custom/closebracket"
+              ]
+          },
+          "group/system": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "clock",
+                  "custom/split",
+                  "pulseaudio",
+                  "custom/split",
+                  "custom/battery",
+                  "custom/split",
+                  "network",
+                  "custom/split",
+                  "hyprland/language",
+                  "custom/closebracket"
+              ]
+          },
+          "group/tray-box": {
+              "orientation": "horizontal",
+              "modules": [
+                  "custom/openbracket",
+                  "tray",
+                  "custom/closebracket"
+              ]
+          },
+          "custom/openbracket": {
+              "format": "[",
+              "tooltip": false
+          },
+          "custom/closebracket": {
+              "format": "]",
+              "tooltip": false
+          },
+          "custom/split": {
+              "format": "|",
+              "tooltip": false
+          },
+          "custom/gentoo": {
+              "format": "gentoo",
+              "tooltip": false
+          },
+          "cpu": {
+              "interval": 2,
+              "format": "󰘚 {usage}%",
+              "max-length": 10,
+              "on-click": "alacritty -e htop"
+          },
+          "memory": {
+              "interval": 5,
+              "format": "󰍛 {percentage}%",
+              "max-length": 10,
+              "on-click": "alacritty -e htop"
+          },
+          "disk": {
+              "interval": 30,
+              "format": "󰋊 {percentage_used}%",
+              "path": "/"
+          },
+          "mpris": {
+              "format": "{player-icon} {title} - {artist}",
+              "format-paused": "{status-icon} <i>{title}</i>",
+              "player-icons": {
+                  "default": "music"
+              },
+              "on-click": "playerctl play-pause",
+              "on-scroll-up": "playerctl previous",
+              "on-scroll-down": "playerctl next",
+              "status-icons": {
+                  "paused": "paused",
+                  "playing": "playing"
+              }
+          },
+          "pulseaudio": {
+              "format": "{icon} {volume}%",
+              "format-muted": "󰝟 Muted",
+              "format-icons": {
+                  "default": [
+                      "󰕿",
+                      "󰖀",
+                      "󰕾"
+                  ],
+                  "headphone": "󰋋"
+              },
+              "on-click": "alacritty -e pulsemixer"
+          },
+          "custom/battery": {
+              "exec": "~/.local/bin/dual-battery-status.sh status",
+              "return-type": "json",
+              "interval": 10,
+              "on-click": "~/.local/bin/dual-battery-status.sh click"
+          },
+          "network": {
+              "format-wifi": "  {essid}",
+              "format-ethernet": "󰈀 {ipaddr}",
+              "format-linked": "󰈀 {ifname} (No IP)",
+              "format-disconnected": "󰖪 Disconnected",
+              "format-alt": "󱘖 {bandwidthUpBytes} 󱘎 {bandwidthDownBytes}",
+              "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
+              "on-click": "nm-connection-editor"
+          },
+          "hyprland/language": {
+              "format": "󰌌 {}",
+              "keyboard-name": "at-translated-set-2-keyboard",
+              "format-en": "QWERTY",
+              "format-us": "QWERTY",
+              "format-en-dvorak": "DVORAK"
+          },
+          "clock": {
+              "interval": 1,
+              "format": "󰥔 {:%H:%M:%S}",
+              "format-alt": "󰃭 {:%Y-%m-%d}",
+              "tooltip-format": "<tt><small>{calendar}</small></tt>",
+              "calendar": {
+                  "mode": "month",
+                  "mode-mon-col": 3,
+                  "weeks-pos": "right",
+                  "on-scroll": 1,
+                  "on-click-right": "mode",
+                  "format": {
+                      "months": "<span color='${colors.brightWhite}'><b>{}</b></span>",
+                      "days": "<span color='${colors.foreground}'><b>{}</b></span>",
+                      "weeks": "<span color='${colors.muted}'><b>W{}</b></span>",
+                      "weekdays": "<span color='${colors.yellow}'><b>{}</b></span>",
+                      "today": "<span color='${colors.brightRed}'><b><u>{}</u></b></span>"
+                  }
+              }
+          },
           "hyprland/workspaces": {
               "format": "{icon}",
               "on-click": "activate",
@@ -66,206 +233,113 @@ in
                   "1": [],
                   "2": [],
                   "3": [],
-                  "4": []
+                  "4": [],
+                  "5": [],
+                  "6": [],
+                  "7": [],
+                  "8": [],
+                  "9": [],
+                  "10": []
               }
           },
-
           "hyprland/window": {
               "format": "{}",
               "max-length": 50,
               "separate-outputs": true
           },
-
-          "cpu": {
-              "interval": 2,
-              "format": "󰘚 {usage}%",
-              "max-length": 10,
-              "on-click": "alacritty -e htop"
-          },
-
-          "memory": {
-              "interval": 5,
-              "format": "󰍛 {percentage}%",
-              "max-length": 10,
-              "on-click": "alacritty -e htop"
-          },
-
-          "disk": {
-              "interval": 30,
-              "format": "󰋊 {percentage_used}%",
-              "path": "/"
-          },
-
-          "mpris": {
-              "format": "{player-icon} {title} - {artist}",
-              "format-paused": "{status-icon} <i>{title}</i>",
-              "player-icons": { "default": "music" },
-              "on-click": "playerctl play-pause",
-              "on-scroll-up": "playerctl previous",
-              "on-scroll-down": "playerctl next",
-              "status-icons": { "paused": "paused", "playing": "playing" }
-          },
-
-          "pulseaudio": {
-              "format": "{icon} {volume}%",
-              "format-muted": "󰝟 Muted",
-              "format-icons": {
-                  "default": ["󰕿", "󰖀", "󰕾"],
-                  "headphone": "󰋋"
-              },
-              "on-click": "alacritty -e pulsemixer"
-          },
-
-          "custom/battery": {
-              "exec": "~/.local/bin/dual-battery-status.sh status",
-              "return-type": "json",
-              "interval": 10,
-              "on-click": "~/.local/bin/dual-battery-status.sh click"
-          },
-
-          "network": {
-              "format-wifi": "  {essid}",
-              "format-ethernet": "󰈀 {ipaddr}",
-              "format-linked": "󰈀 {ifname} (No IP)",
-              "format-disconnected": "󰖪 Disconnected",
-              "format-alt": "󱘖 {bandwidthUpBytes} 󱘎 {bandwidthDownBytes}",
-              "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
-              "on-click": "nm-connection-editor"
-          },
-
-          "hyprland/language": {
-              "format": "󰌌 {}",
-              "keyboard-name": "at-translated-set-2-keyboard",
-              "format-en": "QWERTY",
-              "format-us": "QWERTY",
-              "format-en-dvorak": "DVORAK"
-          },
-
-          "clock": {
-              "interval": 1,
-              "format": "󰥔 {:%H:%M:%S}",
-              "format-alt": "󰃭 {:%Y-%m-%d}",
-              "tooltip-format": "<tt><small>{calendar}</small></tt>",
-              "calendar": {
-                  "mode"          : "month",
-                  "mode-mon-col"  : 3,
-                  "weeks-pos"     : "right",
-                  "on-scroll"     : 1,
-                  "on-click-right": "mode",
-                  "format": {
-                      "months":     "<span color='#ffead3'><b>{}</b></span>",
-                      "days":       "<span color='#ecc6d9'><b>{}</b></span>",
-                      "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
-                      "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
-                      "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
-                  }
-              }
-          },
-
           "tray": {
               "icon-size": 18,
               "spacing": 10
-          },
-
-          "custom/left": {
-              "format": ""
-          },
-
-          "custom/right": {
-              "format": ""
-          },
-
-          "custom/space": {
-              "format": " "
           }
       }
     '';
 
     # Waybar CSS with battery styling
     "waybar/style.css".text = ''
+      @define-color bg ${colors.background};
+      @define-color text ${colors.foreground};
+      @define-color focused ${colors.focus};
+      @define-color urgent ${colors.red};
+
       * {
           font-family: ${colorsDef.font};
-          font-size: 13px;
+          font-size: 15px;
           border: none;
           border-radius: 0;
+          font-weight: normal;
       }
 
-      window#waybar {
-          background-color: ${colors.waybarbg};
-          color: #dadada;
+      window#waybar,
+      .modules-left,
+      .modules-center,
+      .modules-right {
+          background-color: @bg;
+          color: @text;
+          border-top: 1px solid @text;
+      }
+
+      #custom-openbracket,
+      #custom-closebracket,
+      #custom-split,
+      #custom-gentoo,
+      #workspaces,
+      #window,
+      #mpris,
+      #cpu,
+      #memory,
+      #disk,
+      #pulseaudio,
+      #custom-battery,
+      #network,
+      #language,
+      #clock,
+      #tray {
+          background-color: @bg;
+          color: @text;
+          padding: 0 5px;
+      }
+
+      #group-utilities,
+      #group-workspaces,
+      #group-music,
+      #group-windows,
+      #group-cpuram,
+      #group-system,
+      #group-tray-box {
+          padding: 0 7px;
+      }
+
+      #custom-openbracket,
+      #custom-closebracket {
+          margin: 0 5px;
       }
 
       #workspaces button {
           padding: 0 5px;
           background: transparent;
-          color: #dadada;
+          color: @text;
+          border-radius: 0;
       }
 
       #workspaces button.active {
-          background-color: #32302f;
-          color: #dadada;
-          border-bottom: 2px solid #427b58;
+          color: @focused;
+          font-weight: bold;
       }
 
-      #workspaces button:hover {
-          background: rgba(50, 48, 47, 0.5);
+      #workspaces button.urgent {
+          color: @urgent;
       }
 
-      #window {
-          padding: 0 10px;
-      }
-
-      #cpu {
-          color: ${colors.blue};
-      }
-
-      #memory {
-          color: ${colors.magenta};
-      }
-
-      #disk {
-          color: ${colors.cyan};
-      }
-
-      #pulseaudio {
-          color: ${colors.yellow};
-      }
-
-      #custom-battery {
-          color: ${colors.green};
-      }
-
-      #custom-battery.Charging {
-          color: ${colors.brightGreen};
-      }
-
-      #custom-battery.Full {
-          color: ${colors.brightGreen};
-      }
-
-      #custom-battery.warning {
-          color: ${colors.yellow};
-      }
-
-      #custom-battery.critical {
-          color: ${colors.red};
+      #custom-battery.warning,
+      #custom-battery.critical,
+      #network.disconnected,
+      #pulseaudio.muted {
+          color: @urgent;
           animation-name: blink;
-          animation-duration: 0.5s;
+          animation-duration: 1s;
           animation-timing-function: linear;
           animation-iteration-count: infinite;
           animation-direction: alternate;
-      }
-
-      #network {
-          color: ${colors.brightBlue};
-      }
-
-      #network.disconnected {
-          color: ${colors.red};
-      }
-
-      #network.disabled {
-          color: ${colors.brightBlack};
       }
 
       @keyframes blink {
@@ -275,57 +349,14 @@ in
           }
       }
 
-      #clock {
-          color: ${colors.brightCyan};
-      }
-
-      #language {
-          color: ${colors.brightYellow};
-      }
-
-      #custom-left {
-          font-size: 20px;
-          color: ${colors.waybarbg};
-          background-color: transparent;
-          margin: 0;
-          padding: 0;
-      }
-
-      #custom-right {
-          font-size: 20px;
-          color: ${colors.waybarbg};
-          background-color: transparent;
-          margin: 0;
-          padding: 0;
-      }
-
-      #cpu, #memory, #disk, #pulseaudio, #custom-battery, #network, #language, #clock {
-          padding: 0 10px;
-          background-color: ${colors.waybarbg};
-      }
-
-      #workspaces {
-          background-color: ${colors.waybarbg};
-          padding: 0 5px;
-      }
-
-      #window {
-          background-color: ${colors.waybarbg};
-      }
-
-      #tray {
-          padding: 0 10px;
-          margin-right: 5px;
-      }
-
       tooltip {
-          background-color: ${colors.background};
-          border: 1px solid ${colors.blue};
-          border-radius: 2px;
+          background-color: @bg;
+          color: @text;
+          border: 1px solid @text;
       }
 
       tooltip label {
-          color: ${colors.foreground};
+          color: @text;
       }
     '';
   };
