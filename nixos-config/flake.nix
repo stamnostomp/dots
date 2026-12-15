@@ -22,10 +22,16 @@
     };
 
     # Hardware support
-    nixos-hardware.url = "github:NixOS/nixos-hardware";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Add NUR (Nix User Repository)
-    nur.url = "github:nix-community/NUR";
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Pulsar gaming mouse configuration tool (GUI + CLI)
     pulsar-mouse-linux = {
@@ -159,6 +165,12 @@
               test -n "${cfg.config.system.build.toplevel.drvPath}"
               touch $out
             '';
+          activationCheck = name: drvPath:
+            pkgs.runCommand "${name}-activation-check" { } ''
+              echo "${name}: checking activation package evaluation..."
+              test -n "${drvPath}"
+              touch $out
+            '';
         in
         {
           eval-desktop-hyprland = evalCheck "desktop-hyprland" self.nixosConfigurations.desktop-hyprland;
@@ -166,6 +178,8 @@
           eval-desktop-openbox = evalCheck "desktop-openbox" self.nixosConfigurations.desktop-openbox;
           eval-desktop-dwm = evalCheck "desktop-dwm" self.nixosConfigurations.desktop-dwm;
           eval-laptop = evalCheck "laptop" self.nixosConfigurations.laptop;
+          eval-home-desktop = activationCheck "home-desktop" self.homeConfigurations."stamno@desktop".activationPackage.drvPath;
+          eval-home-laptop = activationCheck "home-laptop" self.homeConfigurations."stamno@laptop".activationPackage.drvPath;
         };
 
       nixosConfigurations = {
